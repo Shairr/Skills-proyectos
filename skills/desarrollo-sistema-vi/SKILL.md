@@ -24,7 +24,7 @@ Esta *skill* gobierna todas las decisiones de arquitectura, programación, prueb
 
 ## 1. Reglas Inviolables del Dominio y Restricciones Operativas (Guardrails)
 
-El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 7 reglas de diseño definidas en `Requisitos_Sistema_VI`:
+El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 12 reglas de diseño y desarrollo definidas en `Requisitos_Sistema_VI` y los estándares de ingeniería del proyecto:
 
 1. **Ejecución Exclusiva en CPU y Memoria RAM (`RNF-01`):**
    * Todo el pipeline de visión artificial (recorte ROI con OpenCV, detección con Ultralytics YOLO y seguimiento con ByteTrack) debe ejecutarse íntegramente sobre **CPU y memoria RAM** (mínimo 2 núcleos y 4 GB RAM en contenedor Docker), sin depender de GPU dedicada ni CUDA.
@@ -59,6 +59,23 @@ El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 
    * Solo acepta archivos con extensión `.mp4`.
    * Exige trazar el cerco de 4 a 6 vértices sobre el primer fotograma antes de habilitar el botón **Ejecutar Comparativa Dual**.
    * Compara `Con Cerco Virtual` vs. `Escena Completa` midiendo las 6 métricas, guarda automáticamente el documento comparativo en la colección `evaluaciones` de MongoDB Atlas (nunca guarda el archivo `.mp4` en la base de datos) y habilita exportación en `.csv` y `.json`.
+8. **Apego Estricto a la Planificación e Historias de Usuario:**
+   * El desarrollo debe avanzar estrictamente según la historia de usuario (`US-XX`) en curso acordada en la planificación.
+   * Prohibido adelantar o improvisar funcionalidades no aprobadas que correspondan a historias posteriores.
+9. **Esquema Cerrado de 3 Colecciones en MongoDB Atlas (Cero Tablas Nuevas):**
+   * El modelo de datos está cerrado exclusivamente a las 3 colecciones oficiales: `usuarios`, `alertas` y `evaluaciones`.
+   * Queda terminantemente prohibido crear nuevas colecciones (como colecciones para cercos preconfigurados, logs temporales, roles adicionales o persistencia de videos).
+10. **Protocolo Obligatorio de Revisión Previa ante Cambios Sensibles:**
+    * Ante cualquier modificación que afecte la arquitectura del sistema, los esquemas de las 3 colecciones de base de datos, firmas de endpoints existentes o dependencias del entorno (`requirements.txt`, `Dockerfile`), el agente **debe presentar un análisis técnico y solicitar aprobación explícita del desarrollador antes de escribir código**.
+11. **Estándares de Código Limpio, Documentación y Granularidad:**
+    * **Límite de líneas por archivo:** Rango óptimo de 200 a 500 líneas. **Ningún archivo de código (`.py`, `.js`, `.css`) debe exceder las 1000 líneas**. Si un archivo crece hacia ese límite, debe descomponerse en submódulos cohesivos según el Principio de Responsabilidad Única (SRP).
+    * **Funciones compactas:** Máximo 40 a 50 líneas por función, baja complejidad ciclomática ($\le 10$) y máximo 3 niveles de anidamiento (*early returns*).
+    * **Documentación y comentarios obligatorios:** Todo módulo, clase y función pública debe contar con *docstrings* (formato Google) detallando propósito, `Args`, `Returns` y `Raises`. Toda lógica matemática, geométrica o heurística de visión artificial debe documentar el **"por qué"** de la decisión.
+    * **Simplicidad (KISS / YAGNI):** Código directo, plano y tipado estáticamente con `typing`. Cero sobreingeniería, patrones innecesarios o abstracciones artificiales.
+12. **Gobernanza de Git y Estrategia de Ramas (Control Manual por el Desarrollador):**
+    * **La IA no ejecuta Git en el repositorio del sistema:** El agente solo genera y recomienda los comandos exactos de Git para que el desarrollador los revise y ejecute manualmente.
+    * **Prohibido trabajar o hacer push directo en `main`:** La rama `main` es exclusiva para versiones de producción consolidadas.
+    * **Flujo basado en `dev` y Feature Branches:** Todo desarrollo se deriva de la rama `dev` mediante ramas temáticas con nomenclatura: `feature/US-XX-<descripcion-corta>` (e.g. `feature/US-02-conexion-camara-en-vivo`), aplicando *Conventional Commits* (`feat(...)`, `fix(...)`, `test(...)`).
 
 ---
 
