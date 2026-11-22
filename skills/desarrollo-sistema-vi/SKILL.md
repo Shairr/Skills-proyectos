@@ -19,6 +19,7 @@ Esta *skill* gobierna todas las decisiones de arquitectura, programación, prueb
 > Para optimizar tokens, consulta los detalles específicos bajo demanda en:
 > * [Arquitectura, Stack, Diccionario de Datos e Interfaces (Capítulos 1 al 7)](references/arquitectura_y_datos_vi.md)
 > * [Requisitos Funcionales, No Funcionales, Historias de Usuario y Casos de Prueba (Capítulos 8 al 10)](references/requisitos_funcionales_y_no_funcionales.md)
+> * [Protocolo de Documentación Continua de Historias de Usuario en Google Docs](references/protocolo_documentacion_historias.md)
 
 ---
 
@@ -76,6 +77,9 @@ El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 
     * **La IA no ejecuta Git en el repositorio del sistema:** El agente solo genera y recomienda los comandos exactos de Git para que el desarrollador los revise y ejecute manualmente.
     * **Prohibido trabajar o hacer push directo en `main`:** La rama `main` es exclusiva para versiones de producción consolidadas.
     * **Flujo basado en `dev` y Feature Branches:** Todo desarrollo se deriva de la rama `dev` mediante ramas temáticas con nomenclatura: `feature/US-XX-<descripcion-corta>` (e.g. `feature/US-02-conexion-camara-en-vivo`), aplicando *Conventional Commits* (`feat(...)`, `fix(...)`, `test(...)`).
+13. **Documentación Obligatoria en Google Docs (`DesarrolloHistoriasUsuario`):**
+    * Cada historia de usuario (`US-XX`) culminada debe registrarse de inmediato en el documento de Google Docs **`DesarrolloHistoriasUsuario`** (Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`) utilizando la skill y CLI `gdocs`.
+    * Debe incorporar obligatoriamente: contexto e identificación (`US-XX`), requisitos cumplidos (`RF-XX`/`RNF-XX`/`CP-XX`), nuevas capacidades y funciones, stack tecnológico, detalles de implementación ("¿cómo se hizo?" por capas y módulos) y validación de pruebas unitarias/E2E según el [Protocolo de Documentación Continua](references/protocolo_documentacion_historias.md).
 
 ---
 
@@ -108,3 +112,4 @@ VI-SISTEMA/
 2. **Antes de tocar endpoints, esquemas de base de datos o vistas:** Verifica en [arquitectura_y_datos_vi.md](references/arquitectura_y_datos_vi.md) los nombres exactos de los campos de las colecciones `usuarios`, `alertas` y `evaluaciones`, así como las rutas REST y WebSockets oficiales.
 3. **Al diseñar o ajustar componentes visuales en `frontend/`:** Respeta tanto los esquemas funcionales de las Figuras 8 a 15 especificados en `arquitectura_y_datos_vi.md` como los tokens estéticos de `DESIGN.md`.
 4. **Verificación continua:** Ejecuta `pytest` sobre `tests/` para asegurar que los casos de prueba `CP-01` a `CP-08` se mantengan en verde.
+5. **Documentación Post-Desarrollo en Google Docs (`DesarrolloHistoriasUsuario`):** Al concluir la implementación y pruebas de cada historia de usuario (`US-XX`), documenta de forma obligatoria e inmediata en el Google Doc `DesarrolloHistoriasUsuario` (Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`) todos los detalles técnicos, requisitos cumplidos, nuevas funciones y arquitectura siguiendo el [Protocolo de Documentación Continua](references/protocolo_documentacion_historias.md).
