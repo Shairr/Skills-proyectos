@@ -12,6 +12,15 @@
       "skills/desarrollo-sistema-vi/references/requisitos_funcionales_y_no_funcionales.md"
     ]
   },
+  "gdocs_development_stories": {
+    "document_id": "1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs",
+    "name": "DesarrolloHistoriasUsuario",
+    "version": "V 1.0 (US-01 a US-03 Integradas - 22/11/2026)",
+    "distilled_files": [
+      "skills/redaccion-cientifica-espe/references/desarrollo_sistema_historias.md",
+      "skills/desarrollo-sistema-vi/references/protocolo_documentacion_historias.md"
+    ]
+  },
   "research_corpus_files": {
     "ARTICULOS-INVESTIGACION-PREVIA/A_Comprehensive_Survey_of_Machine_Learning_Methods_for_Surveillance_Videos_Anomaly_Detection.pdf": {
       "sha256": "f5d49888328cd5e309701132493d2930f7b9239a649e52c3d28d63198e82b3d4",

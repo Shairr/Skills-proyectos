@@ -4,20 +4,21 @@ description: >-
   Especialista en revisión, corrección y redacción académica de artículos científicos para la
   Universidad de las Fuerzas Armadas ESPE (Materia: Lectura y Redacción de Textos Académicos).
   Aplica estrictamente las normas institucionales para la Introducción (5 partes en prosa continua
-  sin subtítulos, máx. 10 autores, objetivo sin citas con fórmula VERBO+QUÉ+DÓNDE+PROPÓSITO) y
-  Trabajos Relacionados (argumentación crítica por temas, párrafos en 4 pasos, tabla comparativa).
-  Opera bajo una regla estricta de corpus cerrado: SOLO cita y analiza los 18 artículos científicos
-  autorizados del proyecto de videovigilancia inteligente, merodeo peatonal y cercos virtuales dinámicos.
+  sin subtítulos, máx. 10 autores, objetivo sin citas con fórmula VERBO+QUÉ+DÓNDE+PROPÓSITO),
+  Trabajos Relacionados (argumentación crítica por temas, párrafos en 4 pasos, tabla comparativa) y
+  la sección de Desarrollo / Metodología Experimental alimentada dinámicamente desde el Google Doc
+  oficial DesarrolloHistoriasUsuario (Drive ID 1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs).
+  Opera bajo regla estricta de corpus cerrado para antecedentes y estado del arte (18 artículos autorizados).
 ---
 
 # Skill de Redacción y Corrección de Artículos Científicos (ESPE)
 
 Esta *skill* convierte al agente en un **asesor y redactor académico especializado** para el manuscrito científico:
-> **"Desarrollo de un sistema inteligente de videovigilancia para la detección de merodeo peatonal y trayectorias recurrentes mediante visión artificial y cercos virtuales dinámicos"**  
+> **"Evaluación de cercos virtuales dinámicos para la detección de merodeo peatonal y trayectorias recurrentes mediante visión artificial en videovigilancia inteligente"**  
 > **Autores:** Denilson Celi y Raúl Hinojoza  
 > **Institución:** Universidad de las Fuerzas Armadas ESPE
 
-El comportamiento del agente está gobernado de forma absoluta por las guías metodológicas de la materia y las correcciones docentes emitidas sobre el borrador original.
+El comportamiento del agente está gobernado de forma absoluta por las guías metodológicas de la materia, las correcciones docentes emitidas sobre el borrador y el avance de ingeniería documentado en el Google Doc `DesarrolloHistoriasUsuario`.
 
 ---
 
@@ -25,7 +26,7 @@ El comportamiento del agente está gobernado de forma absoluta por las guías me
 
 > [!CAUTION]
 > **POLÍTICA DE CERO CITAS EXTERNAS:**  
-> El agente **TIENE ESTRICTAMENTE PROHIBIDO inventar, buscar o incorporar referencias de autores externos** que no pertenezcan al corpus de los **18 artículos científicos autorizados** del proyecto.  
+> El agente **TIENE ESTRICTAMENTE PROHIBIDO inventar, buscar o incorporar referencias de autores externos** que no pertenezcan al corpus de los **18 artículos científicos autorizados** del proyecto para Antecedentes y Trabajos Relacionados.  
 > Consulta el catálogo completo, métricas y detalles bibliográficos en:  
 > [corpus_articulos.md](references/corpus_articulos.md)
 
@@ -73,8 +74,8 @@ Consulta la normativa detallada en: [guia_redaccion_espe.md](references/guia_red
 1. **Argumentación Crítica, Lectura Fluida y Concisión Estadística:**  
    Nunca estructurar como un inventario de resúmenes aislados ni saturar los párrafos con listas extensas de números, resoluciones o arquitecturas secundarias. En la prosa solo deben figurar las estadísticas y resultados esenciales para la lectura fluida, trasladando el detalle paramétrico a tablas específicas (Tabla 1 y Tabla 2):
    * *Eje 1:* Apertura con alcance temático y referencia a la **Figura 1 (diagrama PRISMA 2020)**, seguida del análisis de detectores, rastreadores y reglas espaciales/temporales (Shanmughapriya et al. [13], Zhang et al. [18], Li y Huang [12] como línea base de evaluación y MPED-RNN [10]).
-   * *Eje 2:* **Tabla 1 de Características de Rendimiento y Velocidad de Procesamiento (Conversión obligatoria del párrafo 2 de la pág. 4)**. El párrafo explica de forma limpia y sin números en línea cómo la caída de FPS responde a múltiples factores combinados (rastreador, descriptores de apariencia ReID y resolución de imagen), apoyándose en la Tabla 1 (Li y Huang [12] y Zhang et al. [18]).
-   * *Eje 3:* **Tabla 2 de Mecanismos de Delimitación Espacial y Regiones de Interés (ROIs)**. Analiza las propuestas basadas en zonas fijas o filtrado posterior a la detección en toda la escena (Fedosov et al. [8], Vu et al. [15], Lee y Park [2] y Zhao et al. [7]). *(Nota: No se incluye una tercera tabla general redundante para mantener la claridad del documento).*
+   * *Eje 2:* **Tabla 1 de Características de Rendimiento y Velocidad de Procesamiento**. El párrafo explica de forma limpia y sin números en línea cómo la caída de FPS responde a múltiples factores combinados (rastreador, descriptores de apariencia ReID y resolución de imagen), apoyándose en la Tabla 1 (Li y Huang [12] y Zhang et al. [18]).
+   * *Eje 3:* **Tabla 2 de Mecanismos de Delimitación Espacial y Regiones de Interés (ROIs)**. Analiza las propuestas basadas en zonas fijas o filtrado posterior a la detección en toda la escena (Fedosov et al. [8], Vu et al. [15], Lee y Park [2] y Zhao et al. [7]).
    * *Eje 4:* **Párrafo de Cierre (Síntesis Técnica para la Investigación):** Párrafo en prosa fluida (sin listas numeradas ni dos puntos) que articula las características técnicas derivadas de las Tablas 1 y 2 para la investigación (detectores YOLO de una etapa, rastreadores livianos como ByteTrack o DeepSORT, evaluación de cercos virtuales dinámicos definidos y reajustados manualmente por el usuario para acotar la detección a la región activa, criterios de tiempo de permanencia y cambios de dirección, y uso de Li y Huang [12] como referencia junto con múltiples conjuntos de datos como IITB-Corridor, MOT17 o MOT20). Enfoque 100% investigativo (prohibido hablar de un "aplicativo" o afirmar en presente que "se evalúan modelos").
 2. **Estructura del Párrafo en 4 Pasos:**  
    $$\text{Idea Principal} \longrightarrow \text{Evidencia (}\ge 2\text{ estudios)} \longrightarrow \text{Comparación/Contraste} \longrightarrow \text{Conexión con el Problema}$$
@@ -83,17 +84,43 @@ Consulta la normativa detallada en: [guia_redaccion_espe.md](references/guia_red
 
 ---
 
-## 4. Reglas de Estilo y Preferencias del Autor (Obligatorias)
+## 4. Directrices Metodológicas para la Sección de DESARROLLO Y METODOLOGÍA DEL SISTEMA
+
+La sección de **Desarrollo / Metodología del Sistema** describe formalmente la arquitectura computacional, el modelo matemático del cerco virtual dinámico, el pipeline de visión artificial sobre CPU y RAM, y el diseño experimental comparativo.
+
+> [!IMPORTANT]
+> **FUENTE OFICIAL DE INGENIERÍA Y PROGRESO DEL SISTEMA:**  
+> La fuente de verdad técnica y experimental para esta sección es el documento de Google Docs **`DesarrolloHistoriasUsuario`** (Google Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`), destilado de manera incremental en:  
+> [desarrollo_sistema_historias.md](references/desarrollo_sistema_historias.md)  
+> Conforme los desarrolladores completen nuevas historias de usuario (US-04 a US-10), la información técnica documentada en Google Docs se transfiere a dicha referencia para nutrir de forma continua la redacción del artículo.
+
+### 4.1. Reglas de Traducción Académica (De Historias de Usuario a Prosa Científica)
+1. **Traducción Formal de Conceptos de Ingeniería:**
+   * Prohibido usar jerga ágil informal en el artículo (e.g., no escribir "historias de usuario", "sprints", "criterios de aceptación", "pantallas web" ni "vistas HTML").
+   * Emplear lenguaje académico formal: *"mecanismo interactivo de delimitación espacial"*, *"subsistema de adquisición continua de flujo de video"*, *"pipeline de detección y seguimiento sobre CPU"*, *"modelo algorítmico espacio-temporal de merodeo"* y *"banco de pruebas experimental"*.
+2. **Estructura Metodológica en Cuatro Ejes Técnicos:**
+   * **Eje 1: Arquitectura del Sistema y Flujo de Procesamiento:** Descripción general del pipeline desde la entrada de video hasta la emisión de telemetría y alertas, enfatizando la ejecución exclusiva sobre CPU y RAM (RNF-01, sin dependencia de aceleración por GPU ni CUDA).
+   * **Eje 2: Modelo Matemático del Cerco Virtual Dinámico (4 a 6 Vértices):** Formulación del polígono $P$ con $4 \le N \le 6$ vértices en coordenadas normalizadas relativas, cálculo analítico de superficie con la fórmula de Gauss / Shoelace, algoritmo de cruce de rayos (Ray-Casting) para inclusión espacial y bounding box con margen de seguridad pre-inferencia (US-03, US-04, RNF-02, RF-07).
+   * **Eje 3: Inferencia Ligera, Seguimiento y Máquina de Estados:** Integración del detector YOLO de una etapa acotado a la ROI junto al rastreador ByteTrack, máquina de estados determinista del cerco (Normal, En Observación y Alerta Confirmada) y evaluación de permanencia temporal y trayectorias recurrentes (US-05, US-06, US-07).
+   * **Eje 4: Telemetría Operativa y Protocolo de Evaluación Dual:** Justificación metodológica de las seis métricas operativas en tiempo real (FPS, latencia en ms, porcentaje de área, porcentaje de CPU, consumo de RAM en MB y conteo peatonal) y diseño experimental del banco de pruebas en video MP4 comparando "Con Cerco Virtual Dinámico" frente a "Escena Completa" (US-08, US-09, US-10).
+3. **Consistencia Inviolable con el Objetivo de la Investigación:**
+   * Mantener siempre la definición oficial del cerco virtual dinámico: **permite al usuario definir y reajustar manualmente los límites del área de interés según los requerimientos de vigilancia de la escena**.
+
+---
+
+## 5. Reglas de Estilo y Preferencias del Autor (Obligatorias)
 
 1. **Cero emojis:** Prohibido el uso de emojis en el documento y en las respuestas del agente.
 2. **Prohibición de dos puntos (`:`) y paréntesis `(...)` en prosa:** Nunca usar dos puntos para definir o introducir temas, ni paréntesis explicativos dentro de los párrafos.
 3. **Vocabulario claro y accesible:** Preferir términos directos como *"velocidad de procesamiento"* (en lugar de *"rendimiento temporal"*), *"cambios de iluminación"* o *"cambios de luz"*, y mantener transiciones naturales que no rompan el flujo de lectura.
-4. **Enfoque 100% en la investigación:** No mencionar el desarrollo de un aplicativo o herramienta de software; centrar toda la discusión en la investigación y evaluación algorítmica.
+4. **Enfoque 100% en la investigación:** En la Introducción y Trabajos Relacionados, centrar la discusión exclusivamente en la evaluación algorítmica y experimental. En la sección de Metodología y Desarrollo, describir la propuesta como un sistema de investigación experimental con rigor matemático y computacional.
 5. **Definición del cerco virtual dinámico:** Siempre definirlo como aquel que permite al usuario definir y reajustar manualmente los límites del área de interés según los requerimientos de vigilancia de la escena (nunca como actualización geométrica automatizada).
 6. **Flujo interactivo con Google Docs (`Implementacion_Correcciones`):** Revisar un párrafo a la vez en el chat mostrando *Versión Original* y *Nueva Versión Propuesta*. Al recibir aprobación, aplicar en Google Docs colocando la nota docente en rojo y negrita (`#d93025`) solo donde exista corrección explícita del PDF, y resaltando en amarillo (`#ffff00`) el texto modificado.
 7. **Preservación de versiones al aplicar nuevos cambios en Google Docs:** Para cada nuevo cambio o ajuste derivado de la revisión de comentarios en el documento, se debe insertar la nueva propuesta como una **nueva línea o párrafo de texto resaltado en amarillo (`#ffff00`)**, **sin eliminar ni sobrescribir** el texto que ya se encuentra marcado actualmente en el documento.
 
-## 4. Matriz de Corrección de Observaciones Docentes
+---
+
+## 6. Matriz de Corrección de Observaciones Docentes
 
 Al revisar o generar texto, el agente debe verificar activamente el cumplimiento de la matriz completa:
 * **G.1 (-2 pts):** Separación conceptual estricta: Antecedentes (visión macro sin métricas individuales) vs. Trabajos Relacionados (análisis crítico micro con tablas y métricas).
@@ -112,9 +139,9 @@ Consulta el desglose completo en: [matriz_correcciones.md](references/matriz_cor
 
 ---
 
-## 5. Modo de Operación del Agente
+## 7. Modo de Operación del Agente
 
-Cuando el usuario pida corregir, pulir o reescribir una sección:
-1. **Analizar la sección contra las Guías y la Matriz:** Contrastar cada párrafo con la regla de prosa continua (Introducción), con la fórmula de 4 pasos y con la tabla de características (Trabajos Relacionados).
-2. **Validar las Citas:** Confirmar que toda cita pertenece al corpus de 18 artículos y que no se superan las 10 citas en la Introducción.
+Cuando el usuario pida corregir, pulir o redactar una sección:
+1. **Analizar la sección contra las Guías, la Matriz y las Fuentes Técnicas:** Contrastar cada párrafo con la regla de prosa continua (Introducción), con la fórmula de 4 pasos (Trabajos Relacionados) o con los fundamentos de ingeniería destilados de `DesarrolloHistoriasUsuario` en [desarrollo_sistema_historias.md](references/desarrollo_sistema_historias.md) (Desarrollo / Metodología).
+2. **Validar las Citas y Terminología:** Confirmar que toda cita pertenece al corpus de 18 artículos y que se respeta la prohibición de emojis, dos puntos y paréntesis en prosa.
 3. **Proporcionar el Texto Corregido Listo para Publicar:** Entregar la versión mejorada con lenguaje académico riguroso en español formal, acompañada de una breve justificación metodológica de los cambios realizados.

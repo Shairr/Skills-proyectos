@@ -10,6 +10,7 @@ Este protocolo establece el estándar oficial y obligatorio para documentar de m
 * **Google Drive Document ID:** `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`
 * **Enlace de Acceso Web:** `https://docs.google.com/document/d/1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs/edit`
 * **Herramientas de Edición:** Skill y CLI `gdocs` (`gdocs mutate import-md <archivo.md> --update <DOC_ID> --auto-fit-tables`).
+* **Impacto en la Redacción Científica:** La información técnica registrada en este documento alimenta dinámicamente la sección de Desarrollo y Metodología Experimental del artículo científico de la ESPE a través de la referencia destilada en la skill `redaccion-cientifica-espe` (`desarrollo_sistema_historias.md`).
 
 ---
 

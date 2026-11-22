@@ -102,6 +102,15 @@ def load_manifest() -> dict:
                 "skills/desarrollo-sistema-vi/references/requisitos_funcionales_y_no_funcionales.md",
             ],
         },
+        "gdocs_development_stories": {
+            "document_id": "1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs",
+            "name": "DesarrolloHistoriasUsuario",
+            "version": "V 1.0 (US-01 a US-03 Integradas - 22/11/2026)",
+            "distilled_files": [
+                "skills/redaccion-cientifica-espe/references/desarrollo_sistema_historias.md",
+                "skills/desarrollo-sistema-vi/references/protocolo_documentacion_historias.md",
+            ],
+        },
         "research_corpus_files": {},
     }
 
@@ -127,12 +136,32 @@ def detect_changes(workspace_root: Path, manifest: dict) -> tuple[list[str], lis
     return new_files, modified_files
 
 
+def sync_gdocs_development(manifest: dict) -> tuple[bool, str]:
+    """Descarga el contenido de DesarrolloHistoriasUsuario vía gdocs CLI y reporta estado."""
+    doc_meta = manifest.get("gdocs_development_stories", {})
+    doc_id = doc_meta.get("document_id", "1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs")
+    cmd = f"gdocs readonly read {doc_id} --comments=false"
+    try:
+        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", timeout=20)
+        if res.returncode == 0 and res.stdout.strip():
+            raw_text = res.stdout
+            lines = raw_text.splitlines()
+            completed_count = sum(1 for line in lines if "Implementada e Integrada" in line)
+            status_msg = f"Documento {doc_meta.get('name', 'DesarrolloHistoriasUsuario')} leído exitosamente ({len(raw_text)} caracteres, {completed_count} historias integradas detectadas)."
+            return True, status_msg
+        err = res.stderr.strip() or res.stdout.strip() or "Error desconocido al ejecutar gdocs"
+        return False, err
+    except Exception as exc:
+        return False, str(exc)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sincronizador de contexto V.I")
     parser.add_argument("--workspace", type=str, default=os.getcwd(), help="Ruta del workspace")
     parser.add_argument("--check", action="store_true", help="Verificar cambios en archivos fuente")
     parser.add_argument("--pull", action="store_true", help="Hacer git pull del Hub de Skills")
     parser.add_argument("--update-manifest", action="store_true", help="Actualizar manifest_hashes.json")
+    parser.add_argument("--sync-gdocs", action="store_true", help="Sincronizar DesarrolloHistoriasUsuario desde Google Docs")
     parser.add_argument("--hook", action="store_true", help="Modo Hook SessionStart (JSON stdout)")
     args = parser.parse_args()
 
@@ -140,14 +169,15 @@ def main() -> int:
 
     if args.hook:
         try:
-            raw_stdin = sys.stdin.read()
-            if raw_stdin.strip():
-                payload = json.loads(raw_stdin)
-                ws_paths = payload.get("workspacePaths") or []
-                if ws_paths:
-                    workspace_root = Path(ws_paths[0]).resolve()
-                elif payload.get("cwd"):
-                    workspace_root = Path(payload["cwd"]).resolve()
+            if not sys.stdin.isatty():
+                raw_stdin = sys.stdin.read()
+                if raw_stdin.strip():
+                    payload = json.loads(raw_stdin)
+                    ws_paths = payload.get("workspacePaths") or []
+                    if ws_paths:
+                        workspace_root = Path(ws_paths[0]).resolve()
+                    elif payload.get("cwd"):
+                        workspace_root = Path(payload["cwd"]).resolve()
         except Exception:
             pass
 
@@ -158,6 +188,7 @@ def main() -> int:
 
         is_research_ws = (workspace_root / "ARTICULOS-TRABAJOS-RELACIONADOS").exists()
         if is_research_ws:
+            dev_meta = manifest.get("gdocs_development_stories", {})
             if new_files or mod_files:
                 delta = ", ".join(new_files + mod_files)
                 msg = (
@@ -169,15 +200,17 @@ def main() -> int:
                 total_docs = len(manifest.get("research_corpus_files", {}))
                 msg = (
                     f"[Sync V.I - Investigacion] Hub de Skills actualizado (commit {commit_id}). "
-                    f"Los {total_docs} documentos (PDFs, Excel PRISMA y Guias) coinciden con el hash SHA-256 destilado en "
-                    f"corpus_articulos.md. Cero re-lectura de PDFs requerida en esta sesion."
+                    f"Los {total_docs} documentos coinciden con corpus_articulos.md. "
+                    f"Fuente de desarrollo conectada: {dev_meta.get('name', 'DesarrolloHistoriasUsuario')} ({dev_meta.get('version', 'V 1.0')})."
                 )
         else:
             req_meta = manifest.get("gdocs_requirements", {})
+            dev_meta = manifest.get("gdocs_development_stories", {})
             msg = (
                 f"[Sync V.I - Sistema] Hub de Skills actualizado (commit {commit_id}). "
-                f"Contexto aislado bajo especificacion {req_meta.get('name', 'Requisitos_Sistema_VI')} "
-                f"({req_meta.get('version', 'V 1.0')}). Usa la skill desarrollo-sistema-vi."
+                f"Contexto aislado bajo {req_meta.get('name', 'Requisitos_Sistema_VI')} "
+                f"({req_meta.get('version', 'V 1.0')}) y bitacora {dev_meta.get('name', 'DesarrolloHistoriasUsuario')}. "
+                f"Usa las skills desarrollo-sistema-vi y sincronizacion-contexto-vi."
             )
 
         hook_output = {
@@ -198,6 +231,10 @@ def main() -> int:
         ok, out = run_git_pull_hub()
         print(f"[Git Pull Hub]: {'OK' if ok else 'WARN'} - {out}")
 
+    if args.sync_gdocs:
+        ok, msg = sync_gdocs_development(manifest)
+        print(f"[Sync GDocs Desarrollo]: {'OK' if ok else 'WARN'} - {msg}")
+
     if args.update_manifest:
         scanned = scan_workspace_files(workspace_root)
         if scanned:
@@ -205,10 +242,12 @@ def main() -> int:
         save_manifest(manifest)
         print(f"[Manifest Actualizado]: {len(manifest.get('research_corpus_files', {}))} archivos registrados en {MANIFEST_PATH}")
 
-    if args.check or not (args.pull or args.update_manifest):
+    if args.check or not (args.pull or args.update_manifest or args.sync_gdocs):
         new_files, mod_files = detect_changes(workspace_root, manifest)
+        dev_meta = manifest.get("gdocs_development_stories", {})
         print(f"Hub Commit: {get_hub_commit()}")
         print(f"Archivos registrados en manifest: {len(manifest.get('research_corpus_files', {}))}")
+        print(f"Google Docs Desarrollo: {dev_meta.get('name')} (ID: {dev_meta.get('document_id')}) -> {dev_meta.get('version')}")
         print(f"Archivos nuevos detectados: {len(new_files)} -> {new_files}")
         print(f"Archivos modificados detectados: {len(mod_files)} -> {mod_files}")
 
