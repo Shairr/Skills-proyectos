@@ -1,6 +1,6 @@
 # Arquitectura, Modelo de Datos e Interfaces del Sistema V.I (Capítulos 1 al 7 de `Requisitos_Sistema_VI`)
 
-Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.0, Fecha: 20/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
+Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.1, Fecha: 22/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
 
 ---
 
@@ -135,3 +135,17 @@ Conserva las 6 métricas comparativas obtenidas al analizar videos `.mp4` en los
 | `/api/evaluacion/mp4` | `POST / HTTP` | Subir el video `.mp4`, ejecutar la comparativa dual en CPU y RAM y guardar las 6 métricas en la colección `evaluaciones`. |
 | `/api/alertas` | `GET / HTTP` | Consultar el listado histórico de alertas registradas (con filtro opcional por motivo) y sus capturas fotográficas `.jpg`. |
 | `/api/reportes/exportar` | `GET / HTTP` | Descargar los registros de alertas y métricas de evaluación en formato `.csv` o `.json`. |
+
+---
+
+## 6. Herramientas DevOps y Elección de Modelos (Capítulos 11 y 12)
+
+### 6.1. Herramientas DevOps (Capítulo 11)
+* **Contenerización y Reproducibilidad:** `Docker` y `Docker Compose` (`Dockerfile` + `docker-compose.yml`) para garantizar paridad entre entornos Windows y Linux.
+* **Gestión de Dependencias:** `uv` o `pip` con `requirements.txt` pineado / `venv`.
+* **Control de Versiones:** `Git + GitHub` con protección de `main` mediante Pull Requests y `.gitignore` estricto.
+* **Gestión de Secretos:** `.env` + `pydantic-settings` (URI de MongoDB, credenciales RTSP y claves de configuración).
+
+### 6.2. Elección de Modelos de Visión Artificial (Capítulo 12)
+* **Detector Elegido — YOLOv11 (`m` / `s` según capacidad del servidor):** Seleccionado frente a YOLOv12 (mayor consumo de memoria y menor FPS en CPU por capas de atención) y YOLOX-S (brecha en objetos pequeños), gracias a su eficiencia computacional, atención espacial paralela para peatones lejanos/baja escala, generalización en COCO sin *fine-tuning* e integración directa en `ultralytics`.
+* **Rastreador Elegido — ByteTrack:** Seleccionado frente a OC-SORT por su asociación en dos pasadas (IoU + filtro de Kalman sin redes ReID) y su integración nativa en la tubería de `ultralytics`.
