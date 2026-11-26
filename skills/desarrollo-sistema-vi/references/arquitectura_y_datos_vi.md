@@ -1,6 +1,6 @@
 # Arquitectura, Modelo de Datos e Interfaces del Sistema V.I (Capítulos 1 al 7 de `Requisitos_Sistema_VI`)
 
-Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.1, Fecha: 22/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
+Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.2, Fecha: 26/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
 
 ---
 
@@ -8,23 +8,23 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 
 | Módulo del Sistema | Funciones Incluidas | Funciones Excluidas (Prohibido Implementar) |
 | :--- | :--- | :--- |
-| **Autenticación** | Acceso de usuario único mediante sesiones únicas no recurrentes y recuperación de clave en 2 pasos por correo. | Personalización de usuarios, separación por roles y sesiones recurrentes o simultáneas. |
-| **Monitoreo en Vivo** | Conexión a una cámara en tiempo real con controles de inicio y detención y 6 métricas operativas en vivo. | Retroceso de transmisión en vivo, grabación continua de video, cuadrícula multicámara, control motorizado PTZ y audio. |
-| **Modo Evaluación** | Subida de videos `.mp4` y comparación dual (`Con Cerco` vs. `Escena Completa`) de FPS, ms, % área, % CPU, MB RAM y alertas. | Subida de formatos distintos a `.mp4` o almacenamiento de archivos de video completos en la base de datos. |
+| **Autenticación** | Registro directo de usuarios, inicio de sesión única no recurrente por cuenta y recuperación de clave en 2 pasos por correo. | Jerarquías de permisos, separación por roles, personalización de perfiles y sesiones recurrentes o simultáneas por cuenta. |
+| **Monitoreo en Vivo** | Conexión a una cámara en tiempo real con controles de inicio y detención y visualización en vivo de las 8 métricas computacionales (`FPS`, `ms`, `% área`, `% CPU`, `MB RAM`, `% GPU`, `KB/s` y `alertas`). | Retroceso de transmisión en vivo, grabación continua de video, cuadrícula multicámara, control motorizado PTZ y audio. |
+| **Modo Evaluación** | Subida de videos `.mp4` de un dataset público, comparación dual (`Con Cerco` vs. `Escena Completa`) de las 8 métricas computacionales y registro del *Ground Truth* en MongoDB con extracción exclusiva en `.json` para el cálculo automatizado de las 4 métricas de efectividad (`Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`). | Subida de formatos distintos a `.mp4` o almacenamiento de archivos de video completos en la base de datos. |
 | **Cerco Virtual Dinámico** | Trazado manual en cada interacción de un polígono de mínimo 4 y máximo 6 vértices, reajuste arrastrando esquinas en vivo y limpieza del lienzo. | Almacenamiento de cercos preconfigurados en BD, polígonos fuera del rango de 4 a 6 vértices o múltiples cercos simultáneos. |
 | **Detección y Merodeo** | Detección de personas (`class 0`) en CPU y RAM con YOLO, seguimiento de rutas con ByteTrack y análisis por tiempo de estancia y trayectoria recurrente. | Requerimiento de GPU dedicada, entrenamiento desde cero, biometría facial o detección de objetos distintos a personas. |
-| **Alertas y Reportes** | Cambio de color del cerco en vivo (Verde, Amarillo, Rojo), captura fotográfica automática `.jpg`, guardado en MongoDB Atlas, visor modal y exportación `.csv`/`.json`. | Envío de alertas externas por aplicaciones de mensajería (WhatsApp/Telegram), correo electrónico de alertas o sirenas físicas. |
+| **Alertas y Reportes** | Cambio de color del cerco en vivo (Verde, Amarillo, Rojo), captura fotográfica automática `.jpg`, guardado en MongoDB, visor modal y exportación (`.json` para evaluación/Ground Truth). | Envío de alertas externas por aplicaciones de mensajería (WhatsApp/Telegram), correo electrónico de alertas o sirenas físicas. |
 
 ---
 
-## 2. Entorno Operativo y Las 6 Métricas del Sistema (Capítulo 3 - Tablas 3 y 4)
+## 2. Entorno Operativo, 8 Métricas Computacionales y 4 Métricas de Efectividad (Capítulo 3 - Tablas 3, 4 y 5)
 
 ### Especificaciones de Entorno (Tabla 3)
 * **Cliente (Navegador Web):** Google Chrome, Microsoft Edge o Mozilla Firefox actualizados con soporte para `HTML5 Canvas` y cámara conectada para monitoreo en vivo.
-* **Servidor (CPU y RAM):** Contenedor Docker ejecutándose sobre **CPU de mínimo 2 núcleos** y **mínimo 4 GB de memoria RAM**, sin requerir tarjeta gráfica GPU dedicada.
-* **Almacenamiento:** MongoDB Atlas en la nube.
+* **Servidor (CPU y RAM):** Contenedor Docker ejecutándose sobre **CPU de mínimo 2 núcleos** y **mínimo 4 GB de memoria RAM**, sin requerir tarjeta gráfica GPU dedicada *(Anotación técnica: la relación operativa de la métrica `% GPU` frente a `RNF-01` queda registrada como nota técnica a considerar para definición en fases posteriores)*.
+* **Almacenamiento:** MongoDB en contenedor Docker Compose / servidor del campus universitario.
 
-### Catálogo de las 6 Métricas Visualizadas en Ambos Modos (Tabla 4)
+### Catálogo de las 8 Métricas Computacionales Visualizadas en Ambos Modos (Tabla 4)
 
 | # | Métrica Mostrada | Unidad | Descripción en Monitoreo en Vivo y Modo Evaluación |
 | :-: | :--- | :---: | :--- |
@@ -34,6 +34,19 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 | **4** | **Uso de Procesador** | `% CPU` | Porcentaje de utilización de la CPU del servidor consumido durante la ejecución (`psutil`). |
 | **5** | **Consumo de Memoria** | `MB RAM` | Cantidad de memoria RAM en megabytes empleada por el servidor durante el análisis (`psutil`). |
 | **6** | **Conteo de Detección y Alerta** | `Entero` | Número total de peatones rastreados en la zona y cantidad de alertas de merodeo confirmadas. |
+| **7** | **Uso de GPU** | `% GPU` | Porcentaje de utilización de la unidad de procesamiento gráfico (GPU) registrado durante el análisis del video (sujeto a anotación técnica respecto a `RNF-01`). |
+| **8** | **Ancho de Banda** | `KB/s` | Tasa de transferencia de datos en kilobytes por segundo consumida por el payload del flujo de video procesado y la telemetría entre cliente y servidor. |
+
+### Catálogo de las 4 Métricas de Efectividad Operativa Exclusivas del Modo Evaluación (Tabla 5)
+
+Evaluadas exclusivamente en la modalidad de evaluación experimental sobre un dataset público específico; los datos del *Ground Truth* se registran con cada alerta y evaluación en MongoDB y se extraen exclusivamente en formato `.json` para el cálculo automatizado de:
+
+| # | Métrica Mostrada | Unidad | Descripción en Modo Evaluación (Dataset Público y Extracción `.JSON`) |
+| :-: | :--- | :---: | :--- |
+| **1** | **Precisión** | `Adimensional` | Proporción de alertas activadas dentro de la zona que corresponden a merodeos reales ($TP$) frente al total de alarmas disparadas ($TP + FP$): $\frac{TP}{TP + FP}$. Indicador directo de reducción de falsas alarmas. |
+| **2** | **Sensibilidad (Recall)** | `Adimensional` | Proporción de eventos reales de merodeo anotados en el *Ground Truth* del video detectados efectivamente por el sistema: $\frac{TP}{TP + FN}$. Demuestra si el cerco virtual recortó inadvertidamente a peatones en los bordes. |
+| **3** | **Puntaje F1 (F1-score)** | `Adimensional` | Media armónica entre precisión y sensibilidad: $2 \cdot \frac{\text{Precisión} \cdot \text{Sensibilidad}}{\text{Precisión} + \text{Sensibilidad}}$. Penaliza modelos desbalanceados y contrasta escena completa frente a cerco virtual dinámico. |
+| **4** | **Exactitud (Accuracy)** | `Adimensional` | Proporción total de clasificaciones correctas (merodeos reales alertados $TP$ y peatones normales ignorados sin alerta $TN$) frente al total de casos del *Ground Truth*: $\frac{TP + TN}{TP + TN + FP + FN}$. |
 
 ---
 
@@ -83,14 +96,16 @@ Registra automáticamente cada evento de merodeo confirmado (estado Rojo) junto 
 | `motivo_alerta` | `String` | Causa de la alerta: exceso de tiempo de permanencia o trayectoria recurrente. |
 | `tiempo_estancia_seg` | `Number` | Tiempo total en segundos que la persona permaneció dentro del cerco. |
 | `captura_jpg` | `String` | Fotografía de evidencia del incidente codificada en formato comprimido (`.jpg` Base64 / URI) para visualización web. |
+| `ground_truth_alerta` | `Object` | Datos del *Ground Truth* del dataset público asociados a la alerta durante las pruebas de evaluación (clasificación `TP`/`FP` y referencia de anotación) para su extracción en formato `.json`. |
 | `fecha_evento` | `DateTime` | Fecha y hora exacta en que se confirmó la alerta de merodeo. |
 
-### 4.3. Colección `evaluaciones` (Tabla 9)
-Conserva las 6 métricas comparativas obtenidas al analizar videos `.mp4` en los modos con cerco virtual y escena completa.
+### 4.3. Colección `evaluaciones` (Tabla 10)
+Conserva las 8 métricas computacionales comparativas, los datos del *Ground Truth* del dataset público y las 4 métricas de efectividad operativa (`Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`) obtenidas al analizar videos `.mp4` en los modos con cerco virtual y escena completa, para su extracción en formato `.json`.
 
 | Campo | Tipo de Dato | Descripción |
 | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Identificador único de la prueba ejecutada en la modalidad de evaluación. |
+| `usuario_id` | `ObjectId` | Identificador del usuario autenticado que ejecutó la evaluación comparativa. |
 | `nombre_video` | `String` | Nombre del archivo de video `.mp4` analizado en la comparación. |
 | `porcentaje_area_cerco` | `Number` | Porcentaje del área del fotograma ocupada por el cerco de 4 a 6 vértices frente al cuadro total. |
 | `fps_con_cerco` | `Number` | Cuadros por segundo promedio alcanzados procesando únicamente la región del cerco. |
@@ -105,6 +120,19 @@ Conserva las 6 métricas comparativas obtenidas al analizar videos `.mp4` en los
 | `detecciones_escena_completa` | `Number` | Cantidad de peatones rastreados en todo el encuadre en el modo de escena completa. |
 | `alertas_con_cerco` | `Number` | Total de eventos de merodeo identificados al procesar con el cerco virtual. |
 | `alertas_escena_completa` | `Number` | Total de eventos de merodeo identificados al procesar la escena completa. |
+| `gpu_pct_con_cerco` | `Number` | Porcentaje promedio de utilización de GPU medido en el modo con cerco virtual. |
+| `gpu_pct_escena_completa` | `Number` | Porcentaje promedio de utilización de GPU medido en el modo de escena completa. |
+| `ancho_banda_kbs_con_cerco` | `Number` | Tasa promedio de transferencia de datos en `KB/s` registrada para el payload en el modo con cerco virtual. |
+| `ancho_banda_kbs_escena_completa` | `Number` | Tasa promedio de transferencia de datos en `KB/s` registrada para el payload en el modo de escena completa. |
+| `ground_truth_dataset` | `Object` | Registro del *Ground Truth* del dataset público en el video evaluado (positivos reales, negativos reales y conteos $TP, FP, FN, TN$ en ambos modos) extraíble en formato `.json`. |
+| `precision_con_cerco` | `Number` | Valor de Precisión ($TP / (TP + FP)$) obtenido en el modo con cerco virtual. |
+| `precision_escena_completa` | `Number` | Valor de Precisión ($TP / (TP + FP)$) obtenido en el modo de escena completa. |
+| `sensibilidad_con_cerco` | `Number` | Valor de Sensibilidad o Recall ($TP / (TP + FN)$) obtenido en el modo con cerco virtual. |
+| `sensibilidad_escena_completa` | `Number` | Valor de Sensibilidad o Recall ($TP / (TP + FN)$) obtenido en el modo de escena completa. |
+| `f1_score_con_cerco` | `Number` | Puntaje F1 (media armónica entre precisión y sensibilidad) obtenido en el modo con cerco virtual. |
+| `f1_score_escena_completa` | `Number` | Puntaje F1 (media armónica entre precisión y sensibilidad) obtenido en el modo de escena completa. |
+| `exactitud_con_cerco` | `Number` | Valor de Exactitud o Accuracy ($(TP + TN) / (TP + TN + FP + FN)$) obtenido en el modo con cerco virtual. |
+| `exactitud_escena_completa` | `Number` | Valor de Exactitud o Accuracy ($(TP + TN) / (TP + TN + FP + FN)$) obtenido en el modo de escena completa. |
 | `fecha_evaluacion` | `DateTime` | Fecha y hora en que se finalizó la prueba comparativa. |
 
 ---

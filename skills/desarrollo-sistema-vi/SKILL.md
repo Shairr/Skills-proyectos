@@ -48,18 +48,21 @@ El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 
      * *Estado Normal (Verde):* Cerco cerrado de 4 a 6 vértices sin peatones en condición sospechosa.
      * *Estado en Observación (Amarillo):* Peatón dentro del polígono contabilizando tiempo de estancia y trayectoria.
      * *Estado de Alerta Confirmada (Rojo):* Peatón supera el umbral de tiempo o de trayectoria recurrente $\rightarrow$ dispara captura `.jpg` y guardado automático en MongoDB Atlas.
-6. **Telemetría Obligatoria de las 6 Métricas Operativas (`RF-11`):**
-   * Tanto en Monitoreo en Vivo como en Modo Evaluación (`.mp4`), el sistema calcula con `psutil`/timers y muestra en pantalla exactamente estas **6 métricas**:
+6. **Telemetría Obligatoria de las 8 Métricas Computacionales y 4 Métricas de Efectividad (`RF-11`, `RF-15`):**
+   * Tanto en Monitoreo en Vivo como en Modo Evaluación (`.mp4`), el sistema calcula y muestra en pantalla estas **8 métricas computacionales**:
      1. **Velocidad de Procesamiento (`FPS`)**: Cuadros por segundo.
      2. **Tiempo de Inferencia (`ms`)**: Milisegundos por fotograma (detector + rastreador).
      3. **Área Procesada (`%`)**: Porcentaje del fotograma cubierto por el cerco de 4 a 6 vértices frente al 100 % del cuadro.
      4. **Uso de Procesador (`% CPU`)**: Porcentaje de CPU del servidor.
      5. **Consumo de Memoria (`MB RAM`)**: Megabytes de RAM empleados por el servidor.
      6. **Conteo de Detección y Alerta (`Entero`)**: Peatones rastreados en la zona y alertas confirmadas.
+     7. **Uso de GPU (`% GPU`)**: Porcentaje de utilización de GPU (sujeto a anotación técnica respecto a `RNF-01`).
+     8. **Ancho de Banda (`KB/s`)**: Tasa de transferencia en kilobytes por segundo consumida por el payload de video procesado y telemetría.
+   * **Exclusivamente en Modo Evaluación (`.mp4`)** sobre un dataset público, el sistema registra los datos del *Ground Truth* junto con cada alerta y evaluación en MongoDB para su extracción exclusiva en formato `.json` y el cálculo automatizado de las **4 métricas de efectividad operativa**: **Precisión**, **Sensibilidad (Recall)**, **Puntaje F1 (F1-score)** y **Exactitud (Accuracy)**.
 7. **Modalidad de Evaluación Experimental Dual Exclusiva para `.MP4` (`RF-15`, `RNF-06`, `RNF-07`):**
    * Solo acepta archivos con extensión `.mp4`.
    * Exige trazar el cerco de 4 a 6 vértices sobre el primer fotograma antes de habilitar el botón **Ejecutar Comparativa Dual**.
-   * Compara `Con Cerco Virtual` vs. `Escena Completa` midiendo las 6 métricas, guarda automáticamente el documento comparativo en la colección `evaluaciones` de MongoDB Atlas (nunca guarda el archivo `.mp4` en la base de datos) y habilita exportación en `.csv` y `.json`.
+   * Compara `Con Cerco Virtual` vs. `Escena Completa` midiendo las 8 métricas computacionales, registra el *Ground Truth* del dataset público junto a cada alerta y documento en `evaluaciones` de MongoDB (nunca guarda el archivo `.mp4` en la base de datos) y habilita la extracción en formato `.json` para calcular `Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`.
 8. **Apego Estricto a la Planificación e Historias de Usuario:**
    * El desarrollo debe avanzar estrictamente según la historia de usuario (`US-XX`) en curso acordada en la planificación.
    * Prohibido adelantar o improvisar funcionalidades no aprobadas que correspondan a historias posteriores.
