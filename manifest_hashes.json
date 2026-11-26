@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "hub_repository": "https://github.com/Shairr/Skills-proyectos.git",
   "system_repository": "https://github.com/FaridHinojoza/V.I.git",
   "research_repository": "https://github.com/FaridHinojoza/V.I_Documentacion.git",
   "gdocs_requirements": {
     "document_id": "1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx",
     "name": "Requisitos_Sistema_VI",
-    "version": "V 1.0 (20/11/2026)",
+    "version": "V 1.1 (RF-01 a RF-17, US-01 a US-11, Cap. 1-12 - 22/11/2026)",
     "distilled_files": [
       "skills/desarrollo-sistema-vi/references/arquitectura_y_datos_vi.md",
       "skills/desarrollo-sistema-vi/references/requisitos_funcionales_y_no_funcionales.md"
@@ -15,7 +15,7 @@
   "gdocs_development_stories": {
     "document_id": "1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs",
     "name": "DesarrolloHistoriasUsuario",
-    "version": "V 1.0 (US-01 a US-03 Integradas - 22/11/2026)",
+    "version": "V 1.1 (US-01 a US-04 y US-11 Integradas - 24/11/2026)",
     "distilled_files": [
       "skills/redaccion-cientifica-espe/references/desarrollo_sistema_historias.md",
       "skills/desarrollo-sistema-vi/references/protocolo_documentacion_historias.md"
@@ -135,5 +135,5 @@
       "size_bytes": 43921
     }
   },
-  "last_updated_utc": "2026-11-21T22:53:52.645291+00:00"
+  "last_updated_utc": "2026-11-26T01:14:00.660057+00:00"
 }

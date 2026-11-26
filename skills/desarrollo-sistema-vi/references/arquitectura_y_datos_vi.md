@@ -1,4 +1,4 @@
-# Arquitectura, Modelo de Datos e Interfaces del Sistema V.I (Capítulos 1 al 7 de `Requisitos_Sistema_VI`)
+# Arquitectura, Modelo de Datos e Interfaces del Sistema V.I (Capítulos 1 al 7, 11 y 12 de `Requisitos_Sistema_VI`)
 
 Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.1, Fecha: 22/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
 
@@ -8,23 +8,23 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 
 | Módulo del Sistema | Funciones Incluidas | Funciones Excluidas (Prohibido Implementar) |
 | :--- | :--- | :--- |
-| **Autenticación** | Acceso de usuario único mediante sesiones únicas no recurrentes y recuperación de clave en 2 pasos por correo. | Personalización de usuarios, separación por roles y sesiones recurrentes o simultáneas. |
-| **Monitoreo en Vivo** | Conexión a una cámara en tiempo real con controles de inicio y detención y 6 métricas operativas en vivo. | Retroceso de transmisión en vivo, grabación continua de video, cuadrícula multicámara, control motorizado PTZ y audio. |
+| **Autenticación** | Registro directo de usuarios, inicio de sesión única no recurrente por cuenta y recuperación de clave en 2 pasos por correo SMTP. | Jerarquías de permisos, separación por roles, personalización de perfiles y sesiones recurrentes o simultáneas por cuenta. |
+| **Monitoreo en Vivo** | Conexión a una cámara en tiempo real (WebRTC local o flujo IP RTSP/HTTP sobre TCP) con controles de inicio/detención y 6 métricas operativas en vivo. | Retroceso de transmisión en vivo, grabación continua de video, cuadrícula multicámara, control motorizado PTZ y procesamiento de audio. |
 | **Modo Evaluación** | Subida de videos `.mp4` y comparación dual (`Con Cerco` vs. `Escena Completa`) de FPS, ms, % área, % CPU, MB RAM y alertas. | Subida de formatos distintos a `.mp4` o almacenamiento de archivos de video completos en la base de datos. |
 | **Cerco Virtual Dinámico** | Trazado manual en cada interacción de un polígono de mínimo 4 y máximo 6 vértices, reajuste arrastrando esquinas en vivo y limpieza del lienzo. | Almacenamiento de cercos preconfigurados en BD, polígonos fuera del rango de 4 a 6 vértices o múltiples cercos simultáneos. |
-| **Detección y Merodeo** | Detección de personas (`class 0`) en CPU y RAM con YOLO, seguimiento de rutas con ByteTrack y análisis por tiempo de estancia y trayectoria recurrente. | Requerimiento de GPU dedicada, entrenamiento desde cero, biometría facial o detección de objetos distintos a personas. |
-| **Alertas y Reportes** | Cambio de color del cerco en vivo (Verde, Amarillo, Rojo), captura fotográfica automática `.jpg`, guardado en MongoDB Atlas, visor modal y exportación `.csv`/`.json`. | Envío de alertas externas por aplicaciones de mensajería (WhatsApp/Telegram), correo electrónico de alertas o sirenas físicas. |
+| **Detección y Merodeo** | Detección de personas (`class 0`) en CPU y RAM con YOLOv11, seguimiento de rutas con ByteTrack y análisis por tiempo de estancia y trayectoria recurrente. | Requerimiento de GPU dedicada, entrenamiento desde cero, biometría facial o detección de objetos distintos a personas. |
+| **Alertas y Reportes** | Cambio de color del cerco en vivo (Verde, Amarillo, Rojo), captura fotográfica automática `.jpg`, guardado en MongoDB local asociado al usuario, visor modal y exportación `.csv`/`.json`. | Envío de alertas externas por aplicaciones de mensajería (WhatsApp/Telegram), correo electrónico de alertas o sirenas físicas. |
 
 ---
 
-## 2. Entorno Operativo y Las 6 Métricas del Sistema (Capítulo 3 - Tablas 3 y 4)
+## 2. Entorno Operativo y Métricas del Sistema (Capítulo 3 - Tablas 3, 4 y 5)
 
 ### Especificaciones de Entorno (Tabla 3)
-* **Cliente (Navegador Web):** Google Chrome, Microsoft Edge o Mozilla Firefox actualizados con soporte para `HTML5 Canvas` y cámara conectada para monitoreo en vivo.
-* **Servidor (CPU y RAM):** Contenedor Docker ejecutándose sobre **CPU de mínimo 2 núcleos** y **mínimo 4 GB de memoria RAM**, sin requerir tarjeta gráfica GPU dedicada.
-* **Almacenamiento:** MongoDB Atlas en la nube.
+* **Cliente (Navegador Web):** Google Chrome, Microsoft Edge o Mozilla Firefox actualizados con soporte para `HTML5 Canvas` y cámara conectada o acceso a red local/campus para monitoreo en vivo.
+* **Servidor (CPU y RAM):** Entorno en contenedor Docker sobre **CPU de mínimo 2 núcleos** y **mínimo 4 GB de memoria RAM**, sin requerir tarjeta gráfica GPU dedicada.
+* **Almacenamiento:** Servicio local de base de datos **MongoDB en Docker Compose** dentro del servidor del campus universitario para registrar cuentas de usuario, historial de alertas por usuario, capturas `.jpg` y evaluaciones.
 
-### Catálogo de las 6 Métricas Visualizadas en Ambos Modos (Tabla 4)
+### Catálogo de las 6 Métricas Computacionales Visualizadas en Ambos Modos (Tabla 4)
 
 | # | Métrica Mostrada | Unidad | Descripción en Monitoreo en Vivo y Modo Evaluación |
 | :-: | :--- | :---: | :--- |
@@ -35,50 +35,62 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 | **5** | **Consumo de Memoria** | `MB RAM` | Cantidad de memoria RAM en megabytes empleada por el servidor durante el análisis (`psutil`). |
 | **6** | **Conteo de Detección y Alerta** | `Entero` | Número total de peatones rastreados en la zona y cantidad de alertas de merodeo confirmadas. |
 
+### Catálogo de las 3 Métricas de Efectividad de Detección de Merodeo Peatonal (Tabla 5 de Cap. 3.2)
+
+| # | Métrica Mostrada | Unidad | Descripción en Monitoreo en Vivo y Modo Evaluación |
+| :-: | :--- | :---: | :--- |
+| **1** | **Precisión** | Adimensional | Contabiliza los casos donde el sistema activó la alarma dentro de la zona y verifica si el peatón realmente merodeaba (`VP`) frente a falsos positivos (`FP`). Indicador directo de reducción de falsas alarmas. |
+| **2** | **Exhaustividad / Sensibilidad (`Recall`)** | Adimensional | Contrasta el total de eventos reales anotados en el video contra los detectados efectivamente. Demuestra si el cerco virtual conserva completa la silueta sin omitir eventos en los bordes de la ROI. |
+| **3** | **Puntaje F1 (`F1-score`)** | Adimensional | Media armónica entre precisión y exhaustividad para contrastar de forma equilibrada el procesamiento de escena completa frente al cerco virtual dinámico. |
+
 ---
 
-## 3. Arquitectura por Capas, Componentes UML y Stack Tecnológico (Capítulos 4 y 5 - Tabla 5)
+## 3. Arquitectura por Capas, Componentes UML y Stack Tecnológico (Capítulos 4 y 5)
 
-### Stack Tecnológico Oficial (Tabla 5)
-* **Frontend Web:** HTML5, CSS y JavaScript ES6 nativo.
-* **Lienzo Interactivo:** `HTML5 Canvas` (video + trazado en sesión de 4 a 6 vértices).
-* **Backend y API:** Python 3.11 + FastAPI (REST + WebSockets).
-* **Visión Artificial:** OpenCV + Ultralytics YOLO (inferencia CPU/RAM).
+### Stack Tecnológico Oficial
+* **Frontend Web:** HTML5, CSS3 y JavaScript ES6 nativo (`cerco_canvas.js`, `monitoreo.js`, `login.js`, `registro.js`, `recuperar.js`, `common.js`).
+* **Lienzo Interactivo:** `HTML5 Canvas` (video + trazado en sesión de 4 a 6 vértices + superposición de cajas YOLO).
+* **Backend y API:** Python 3.11 + FastAPI (REST + WebSockets + `ThreadPoolExecutor` dedicado en CPU).
+* **Visión Artificial:** `opencv-python-headless` + `ultralytics` YOLOv11 (`device="cpu"`, `classes=[0]`, `Torch +cpu`).
+* **Adquisición de Video en Vivo:** Cámara local WebRTC (`getUserMedia`) y cámara IP de red RTSP/HTTP (`CapturadorRTSP` con FFmpeg sobre TCP).
 * **Seguimiento y Métricas:** ByteTrack + `psutil`.
-* **Seguridad:** `Bcrypt` + `PyJWT` (sesión única no recurrente).
-* **Base de Datos:** MongoDB Atlas + `PyMongo`.
-* **Despliegue y DevOps:** Docker + Docker Compose, `.env` + `pydantic-settings`, Git + GitHub (`https://github.com/FaridHinojoza/V.I.git`).
+* **Seguridad y Correo:** `bcrypt` (12 rondas) + `PyJWT` (HMAC-SHA256, sesión única no recurrente por cuenta) + `smtplib` (STARTTLS 587 / SSL 465).
+* **Base de Datos:** MongoDB local en Docker Compose + `PyMongo`.
+* **Despliegue y DevOps:** Docker + Docker Compose en el servidor del campus universitario, `.env` + `pydantic-settings`, Git + GitHub (`https://github.com/FaridHinojoza/V.I.git`).
 
-### Clases Principales del Servidor (Capítulo 5.2 - Figura 4)
-* `GestorSesionUnica`: Administra el login no recurrente con JWT, invalidación de sesión previa mediante `token_sesion_unica` y recuperación de contraseña apoyándose en `RepositorioMongoDBAtlas`.
-* `CercoVirtualEnMemoria`: Mantiene durante la interacción activa los 4 a 6 vértices trazados por el usuario sin persistirlos en base de datos.
-* `MotorVisionYMerodeo`: Aísla la región del cerco con OpenCV, ejecuta YOLO y ByteTrack sobre CPU/RAM, mide las 6 métricas con `psutil`, evalúa tiempo de permanencia y trayectoria recurrente, actualiza el estado del cerco (Verde $\rightarrow$ Amarillo $\rightarrow$ Rojo) y dispara la captura `.jpg` y guardado automático en `alertas`.
-* `EvaluadorExperimentalMP4`: Procesa archivos `.mp4` ejecutando la comparativa dual (`EstrategiaCercoVirtual` vs. `EstrategiaEscenaCompleta`) sobre CPU y RAM, calcula las 6 métricas para cada modo y guarda automáticamente el resultado en la colección `evaluaciones`.
+### Clases Principales del Servidor (Capítulo 5.2 - Figura 4 e Implementación Limpia)
+* `GestorSesionUnica`: Administra el registro directo de nuevos usuarios sin roles, el login no recurrente por cuenta con JWT (`token_sesion_unica`) y la recuperación de contraseña en 2 pasos vía SMTP apoyándose en `RepositorioMongoDB`.
+* `CercoVirtualEnMemoria`: Mantiene durante la interacción activa los 4 a 6 vértices normalizados `[0.0, 1.0]`, calcula el porcentaje de área con Shoelace, valida pertenencia con Ray-Casting y obtiene el bounding box sin persistir cercos en base de datos.
+* `DetectorYOLOCPU` y `EstrategiaCercoVirtual`: Aíslan la región del cerco aplicando un padding asimétrico (`RNF-02`), escalan `imgsz` dinámicamente a múltiplos de 32 (`160..640`), ejecutan YOLOv11 sobre CPU/RAM (`classes=[0]`), reproyectan al espacio global y filtran con `Point-in-Polygon`.
+* `CapturadorRTSP`: Conecta flujos RTSP/HTTP en CPU mediante FFmpeg sobre TCP con enmascaramiento seguro de credenciales.
+* `MotorVisionYMerodeo`: Integra ByteTrack sobre CPU/RAM, mide las 6 métricas con `psutil`, evalúa tiempo de permanencia y trayectoria recurrente, actualiza el estado del cerco (Verde $\rightarrow$ Amarillo $\rightarrow$ Rojo) y dispara la captura `.jpg` y guardado automático en `alertas` vinculado a `usuario_id`.
+* `EvaluadorExperimentalMP4`: Procesa archivos `.mp4` ejecutando la comparativa dual (`EstrategiaCercoVirtual` vs. `EstrategiaEscenaCompleta`) sobre CPU y RAM, calcula las métricas para cada modo y guarda automáticamente el resultado en `evaluaciones` vinculado a `usuario_id`.
 
 ---
 
-## 4. Diseño de Datos y Diccionario de Colecciones en MongoDB Atlas (Capítulo 6 - Tablas 6 a 9)
+## 4. Diseño de Datos y Diccionario de Colecciones en MongoDB Local (Capítulo 6 - Tablas 6 a 9)
 
-El sistema utiliza **3 colecciones** de documentos JSON en MongoDB Atlas (no almacena cercos preconfigurados ni archivos de video `.mp4`):
+El sistema utiliza **3 colecciones** de documentos JSON en MongoDB local dentro de Docker Compose en el servidor del campus universitario (no almacena cercos preconfigurados ni archivos de video `.mp4`):
 
 ### 4.1. Colección `usuarios` (Tabla 7)
-Almacena las credenciales de la cuenta única del sistema, el control de sesión única y el código temporal de recuperación.
+Almacena las credenciales únicas de los usuarios registrados sin jerarquías, el control de sesión única por cuenta y el código temporal de recuperación.
 
 | Campo | Tipo de Dato | Descripción |
 | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Identificador único de la cuenta registrada en el sistema. |
-| `usuario` | `String` | Nombre de usuario único utilizado para iniciar la sesión no recurrente. |
-| `correo` | `String` | Correo electrónico vinculado a la cuenta única para el envío del código de recuperación. |
+| `usuario` | `String` | Nombre de usuario único requerido en el registro directo e inicio de sesión no recurrente. |
+| `correo` | `String` | Correo electrónico único vinculado a la cuenta para su registro y envío del código de recuperación. |
 | `password_hash` | `String` | Contraseña de la cuenta encriptada de forma segura mediante Bcrypt. |
-| `token_sesion_unica` | `String` | Identificador del token activo para garantizar que solo exista una sesión abierta a la vez. |
-| `codigo_recuperacion` | `String` | Código temporal generado cuando se solicita restablecer la contraseña. |
+| `token_sesion_unica` | `String` | Identificador del token activo para garantizar que solo exista una sesión abierta a la vez por usuario. |
+| `codigo_recuperacion` | `String` | Código temporal de 6 dígitos generado cuando se solicita restablecer la contraseña (con expiración UTC). |
 
 ### 4.2. Colección `alertas` (Tabla 8)
-Registra automáticamente cada evento de merodeo confirmado (estado Rojo) junto con su captura fotográfica en formato `.jpg`.
+Registra automáticamente cada evento de merodeo confirmado (estado Rojo) vinculado al usuario autenticado junto con su captura fotográfica en formato `.jpg`.
 
 | Campo | Tipo de Dato | Descripción |
 | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Identificador único del evento de alerta registrado. |
+| `usuario_id` | `ObjectId` | Identificador del usuario autenticado propietario de la alerta de merodeo generada. |
 | `track_id` | `Number` | Identificador asignado por ByteTrack a la persona que activó la alerta. |
 | `motivo_alerta` | `String` | Causa de la alerta: exceso de tiempo de permanencia o trayectoria recurrente. |
 | `tiempo_estancia_seg` | `Number` | Tiempo total en segundos que la persona permaneció dentro del cerco. |
@@ -86,11 +98,12 @@ Registra automáticamente cada evento de merodeo confirmado (estado Rojo) junto 
 | `fecha_evento` | `DateTime` | Fecha y hora exacta en que se confirmó la alerta de merodeo. |
 
 ### 4.3. Colección `evaluaciones` (Tabla 9)
-Conserva las 6 métricas comparativas obtenidas al analizar videos `.mp4` en los modos con cerco virtual y escena completa.
+Conserva las 6 métricas comparativas vinculadas al usuario que ejecutó el análisis de videos `.mp4` en los modos con cerco virtual y escena completa.
 
 | Campo | Tipo de Dato | Descripción |
 | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Identificador único de la prueba ejecutada en la modalidad de evaluación. |
+| `usuario_id` | `ObjectId` | Identificador del usuario autenticado que ejecutó la evaluación comparativa. |
 | `nombre_video` | `String` | Nombre del archivo de video `.mp4` analizado en la comparación. |
 | `porcentaje_area_cerco` | `Number` | Porcentaje del área del fotograma ocupada por el cerco de 4 a 6 vértices frente al cuadro total. |
 | `fps_con_cerco` | `Number` | Cuadros por segundo promedio alcanzados procesando únicamente la región del cerco. |
@@ -115,37 +128,38 @@ Conserva las 6 métricas comparativas obtenidas al analizar videos `.mp4` en los
 
 | Pantalla o Estado | Botones de la Interfaz | Comportamiento y Destino en el Sistema |
 | :--- | :--- | :--- |
-| **1. Inicio de Sesión Única (Figura 8)** | `Iniciar Sesión Única`, `¿Olvidó su Contraseña?` | Valida la sesión única hacia Monitoreo en Vivo (Figura 10) o abre Recuperación (Figura 9). |
-| **2. Recuperar Clave (Figura 9)** | `Enviar Código`, `Actualizar Contraseña`, `Cancelar` | Envía el código al correo en el paso 1, actualiza la clave en BD en el paso 2 y regresa a Inicio de Sesión (Figura 8). |
-| **3. Monitoreo: Trazado (Figura 10)** | `Iniciar/Detener Cámara`, `Dibujar Cerco (4 a 6)`, `Limpiar Cerco` | Conecta la cámara en tiempo real y permite definir en la sesión actual un polígono de entre 4 y 6 vértices. |
-| **4. Monitoreo: Vigilancia (Figura 11)** | `Aplicar Umbrales en Vivo`, `Ver Captura Ampliada .JPG` | Muestra las 6 métricas en vivo, permite ajustar deslizadores en caliente, registra alertas automáticamente en BD y abre el visor modal (Figura 12). |
-| **5. Visor Modal de Foto (Figura 12)** | `Descargar Imagen .JPG`, `Cerrar Vista Previa` | Ventana emergente centrada que muestra la fotografía `.jpg` ampliada del instante del merodeo y sus metadatos. |
-| **6. Evaluación: Paso 1 (Figura 13)** | `Seleccionar Archivo .MP4`, `Limpiar Cerco`, `Ejecutar Comparativa Dual` | Carga el video `.mp4`, muestra el primer fotograma, exige trazar de 4 a 6 vértices en la sesión antes de habilitar el botón y lanza el análisis hacia la Figura 14. |
-| **7. Evaluación: Paso 2 (Figura 14)** | `Ver Con Cerco`, `Ver Escena Completa`, `Descargar .CSV / .JSON` | Muestra la tabla comparativa con las 6 métricas en ambos modos, guarda automáticamente en `evaluaciones` y permite exportar resultados. |
-| **8. Historial y Reportes (Figura 15)** | `Aplicar Filtro`, `Mostrar Foto en Visor`, `Exportar .CSV / .JSON` | Filtra eventos históricos por motivo de alerta, carga la captura `.jpg` en el visor lateral o modal y descarga reportes en `.csv` o `.json`. |
+| **Pantalla 1: Inicio de Sesión Única (Figuras 8 y 9)** | `Iniciar Sesión`, `¿Olvidó su Contraseña?`, `Registrarse` | Valida la sesión única por usuario hacia Monitoreo en Vivo (Figura 14), abre Recuperación (Figura 10) o abre Registro de Usuario (Figura 12). |
+| **Pantalla 2: Recuperación de Contraseña (Figuras 10 y 11)** | `Enviar Código de Verificación`, `Actualizar Contraseña`, `Reenviar código`, `Volver al Inicio de Sesión` | Envía el código al correo, actualiza la clave en la base de datos y regresa a Inicio de Sesión (Figura 8). |
+| **Pantalla 3: Registro de Usuario (Figuras 12 y 13)** | `Registrar Usuario`, `Mostrar`, `Volver al Inicio de Sesión` | Valida unicidad de usuario y correo, verifica coincidencia de claves, guarda la cuenta con Bcrypt sin roles en MongoDB y regresa a Inicio de Sesión (`/login?registrado=1`). |
+| **Pantalla 4: Monitoreo en Vivo (Figuras 14, 15 y 16)** | `Iniciar/Detener Cámara`, `Dibujar/Cerrar/Editar/Limpiar Cerco`, `Aplicar Umbrales`, `Ver Captura` | Conecta la cámara (local o RTSP), define de 4 a 6 vértices, muestra las 6 métricas en vivo, guarda alertas por usuario y abre el visor (Figura 17) o navega por pestañas. |
+| **Pantalla 5: Visor Ampliado de Captura (Figura 17)** | `Descargar Imagen .JPG`, `Cerrar`, `X` | Muestra la captura `.jpg` ampliada con sus datos desde MongoDB local, permite descargarla y regresa a Pantalla 4 o Pantalla 7. |
+| **Pantalla 6: Modo Evaluación Experimental (Figuras 18, 19 y 20)** | `Seleccionar/Cambiar Video .MP4`, `Limpiar Cerco`, `Ejecutar Comparativa Dual`, `Descargar .CSV / .JSON` | Carga el video `.mp4`, exige trazar de 4 a 6 vértices, compara las 6 métricas, guarda automáticamente vinculado al usuario en BD y descarga reportes. |
+| **Pantalla 7: Historial de Alertas y Reportes (Figuras 21 y 22)** | `Aplicar Filtro`, `Ver Captura`, `Ampliar Captura`, `Exportar .CSV / .JSON` | Filtra el historial propio del usuario en MongoDB local, previsualiza la foto `.jpg` en el panel lateral, abre la Pantalla 5 y descarga reportes. |
 
 ### 5.2. Rutas REST y Canales WebSocket Oficiales (Tabla 11)
 
 | Ruta o Canal | Método / Protocolo | Propósito en el Sistema |
 | :--- | :---: | :--- |
-| `/api/auth/login` | `POST / HTTP` | Validar credenciales del usuario único y generar el token JWT de sesión única no recurrente. |
-| `/api/auth/logout` | `POST / HTTP` | Cerrar la sesión única activa liberando el acceso del sistema. |
-| `/api/auth/recuperar` | `POST / HTTP` | Generar el código temporal de recuperación y actualizar la contraseña en la base de datos. |
-| `/ws/monitoreo` | `WebSocket` | Recibir el cerco de 4 a 6 vértices y umbrales de la sesión, y transmitir el video procesado, las 6 métricas y las alertas en vivo. |
-| `/api/evaluacion/mp4` | `POST / HTTP` | Subir el video `.mp4`, ejecutar la comparativa dual en CPU y RAM y guardar las 6 métricas en la colección `evaluaciones`. |
-| `/api/alertas` | `GET / HTTP` | Consultar el listado histórico de alertas registradas (con filtro opcional por motivo) y sus capturas fotográficas `.jpg`. |
-| `/api/reportes/exportar` | `GET / HTTP` | Descargar los registros de alertas y métricas de evaluación en formato `.csv` o `.json`. |
+| `/api/auth/login` | `POST / HTTP` | Validar credenciales del usuario y generar el token JWT de sesión única no recurrente por cuenta. |
+| `/api/auth/logout` | `POST / HTTP` | Cerrar la sesión única activa de la cuenta liberando su acceso al sistema. |
+| `/api/auth/recuperar` | `POST / HTTP` | Generar el código temporal de recuperación vía SMTP y actualizar la contraseña en la base de datos. |
+| `/api/auth/registro` | `POST / HTTP` | Validar unicidad de usuario y correo, encriptar la contraseña con Bcrypt y registrar la nueva cuenta sin roles en MongoDB. |
+| `/api/auth/verificar` | `GET / HTTP` | Verificar la vigencia del token JWT y de la sesión única activa para guardias de navegación. |
+| `/ws/monitoreo` | `WebSocket` | Recibir el cerco de 4 a 6 vértices, fotogramas/RTSP y umbrales de la sesión, y transmitir detecciones, las 6 métricas y alertas en vivo. |
+| `/api/evaluacion/mp4` | `POST / HTTP` | Subir el video `.mp4`, ejecutar la comparativa dual en CPU y RAM y guardar las 6 métricas asociadas al usuario en `evaluaciones`. |
+| `/api/alertas` | `GET / HTTP` | Consultar el listado histórico de alertas pertenecientes al usuario autenticado y sus capturas fotográficas `.jpg`. |
+| `/api/reportes/exportar` | `GET / HTTP` | Descargar los registros de alertas y métricas de evaluación del usuario autenticado en formato `.csv` o `.json`. |
 
 ---
 
 ## 6. Herramientas DevOps y Elección de Modelos (Capítulos 11 y 12)
 
 ### 6.1. Herramientas DevOps (Capítulo 11)
-* **Contenerización y Reproducibilidad:** `Docker` y `Docker Compose` (`Dockerfile` + `docker-compose.yml`) para garantizar paridad entre entornos Windows y Linux.
+* **Contenerización y Reproducibilidad:** `Docker` y `Docker Compose` (`Dockerfile` + `docker-compose.yml`) para garantizar paridad exacta entre Windows y Linux en el servidor del campus universitario.
 * **Gestión de Dependencias:** `uv` o `pip` con `requirements.txt` pineado / `venv`.
-* **Control de Versiones:** `Git + GitHub` con protección de `main` mediante Pull Requests y `.gitignore` estricto.
-* **Gestión de Secretos:** `.env` + `pydantic-settings` (URI de MongoDB, credenciales RTSP y claves de configuración).
+* **Control de Versiones:** `Git + GitHub` con trabajo por ramas (`dev`, `feature/US-XX-*`), protección de `main` mediante Pull Requests y `.gitignore` estricto.
+* **Gestión de Secretos:** `.env` + `pydantic-settings` (URI de MongoDB local en Docker Compose, credenciales SMTP, enlaces de cámaras RTSP y claves JWT).
 
 ### 6.2. Elección de Modelos de Visión Artificial (Capítulo 12)
-* **Detector Elegido — YOLOv11 (`m` / `s` según capacidad del servidor):** Seleccionado frente a YOLOv12 (mayor consumo de memoria y menor FPS en CPU por capas de atención) y YOLOX-S (brecha en objetos pequeños), gracias a su eficiencia computacional, atención espacial paralela para peatones lejanos/baja escala, generalización en COCO sin *fine-tuning* e integración directa en `ultralytics`.
-* **Rastreador Elegido — ByteTrack:** Seleccionado frente a OC-SORT por su asociación en dos pasadas (IoU + filtro de Kalman sin redes ReID) y su integración nativa en la tubería de `ultralytics`.
+* **Detector Elegido — YOLOv11 (`n` / `s` / `m` según capacidad de CPU del servidor):** Seleccionado frente a YOLOv12 (mayor consumo de memoria y menor FPS en CPU por capas centradas en atención) y YOLOX-S (8.97M a 25.3M parámetros y brecha entre objetos grandes 54.1 % AP y pequeños 23.3 % AP), debido a su eficiencia computacional con `batch_size = 1`, atención espacial paralela para peatones lejanos o parcialmente ocluidos, baja tasa de falsos positivos con pesos preentrenados COCO sin *fine-tuning* por cámara, estabilidad de confianza para no inducir *ID switches* en el rastreador e integración directa en `ultralytics`.
+* **Rastreador Elegido — ByteTrack:** Seleccionado frente a OC-SORT gracias a su asociación cinemática en dos pasadas (empareja primero cajas de alta confianza y rescata detecciones de baja confianza ante oclusiones parciales) mediante IoU y filtro de Kalman sin redes pesadas de apariencia ReID, manteniendo continuidad de identidad (`IDF1`, `MOTA`, bajos `ID Switches` evaluables sobre MOT17, MOT20 e IITB-Corridor) y estando integrado de forma nativa en la tubería oficial de `ultralytics`.
