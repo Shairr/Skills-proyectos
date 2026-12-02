@@ -4,7 +4,7 @@ description: >-
   Motor de sincronizacion remota y verificacion de integridad de contexto (Ingesta Unica / Zero-Token Waste)
   para los proyectos V.I (Sistema de Software y Redaccion Cientifica ESPE). Verifica hashes SHA-256 de los 28
   documentos locales (PDFs, Excel PRISMA y guias), sincroniza metadatos y avances desde Google Docs
-  (Requisitos_Sistema_VI V 1.1 y DesarrolloHistoriasUsuario), actualiza el submodulo del Hub de Skills desde GitHub
+  (Requisitos_Sistema_VI V 1.2 y DesarrolloHistoriasUsuario), actualiza el submodulo del Hub de Skills desde GitHub
   y destila incrementalmente solo archivos o secciones nuevas sin recargar toda la documentacion.
 ---
 
@@ -21,8 +21,8 @@ Esta *skill* garantiza que todos los integrantes del equipo (Denilson Celi y Far
    * El conocimiento ya se encuentra destilado en archivos Markdown indexados dentro del Hub compartido (`.agents/hub/skills/*/references/*.md`).
 2. **Registro Criptográfico (`manifest_hashes.json`):**
    * En la raíz del Hub (`.agents/hub/manifest_hashes.json`) se almacena el hash `SHA-256` y tamaño en bytes de los 28 archivos locales del proyecto de Investigación (21 artículos PDF, guías, Excel PRISMA y borradores base), así como los identificadores y versiones oficiales de Google Docs:
-     * `Requisitos_Sistema_VI` (`1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`): Especificación oficial V 1.1 (Capítulos 1 al 12, `RF-01` a `RF-17`, `RNF-01` a `RNF-08`, `US-01` a `US-11`, `CP-01` a `CP-09`, elección de YOLOv11 + ByteTrack y MongoDB local en Docker Compose).
-     * `DesarrolloHistoriasUsuario` (`1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`): Bitácora técnica continua del progreso de implementación (`US-01`, `US-02`, `US-03`, `US-04` y `US-11` integradas) y fuente de verdad para la metodología del artículo científico.
+     * `Requisitos_Sistema_VI` (`1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`): Especificación oficial V 1.2 (Capítulos 1 al 12, `RF-01` a `RF-17`, `RNF-01` a `RNF-08`, `US-01` a `US-11`, `CP-01` a `CP-09`, 8 métricas computacionales + 4 de efectividad en `.json`, YOLOv11 + ByteTrack y MongoDB local en Docker Compose).
+     * `DesarrolloHistoriasUsuario` (`1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`): Bitácora técnica continua del progreso de implementación (`US-01` a `US-07`, `US-11` y `EXT-01` integradas — 8 de 11 historias completadas) y fuente de verdad para la metodología del artículo científico.
 3. **Sincronización Automática al Iniciar Sesión (`SessionStart` Hook):**
    * Al abrir cualquier conversación nueva en Antigravity, el hook `.agents/hooks.json` ejecuta automáticamente `.agents/hub/scripts/session_start_sync.cmd` (que invoca a `.agents/hub/scripts/sync_context.py --hook`).
    * Este script realiza un `git pull --ff-only origin main` sobre el submódulo `.agents/hub` y verifica en menos de 1.5 segundos si todos los archivos locales coinciden con `manifest_hashes.json`.

@@ -1,6 +1,6 @@
 # Arquitectura, Modelo de Datos e Interfaces del Sistema V.I (Capítulos 1 al 7, 11 y 12 de `Requisitos_Sistema_VI`)
 
-Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.1, Fecha: 22/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
+Documento de referencia técnica destilado de la especificación oficial **`Requisitos_Sistema_VI`** (Versión V 1.2, Fecha: 26/11/2026, Autores: Farid Hinojoza y Denilson Celi, Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`).
 
 ---
 
@@ -9,22 +9,22 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 | Módulo del Sistema | Funciones Incluidas | Funciones Excluidas (Prohibido Implementar) |
 | :--- | :--- | :--- |
 | **Autenticación** | Registro directo de usuarios, inicio de sesión única no recurrente por cuenta y recuperación de clave en 2 pasos por correo SMTP. | Jerarquías de permisos, separación por roles, personalización de perfiles y sesiones recurrentes o simultáneas por cuenta. |
-| **Monitoreo en Vivo** | Conexión a una cámara en tiempo real (WebRTC local o flujo IP RTSP/HTTP sobre TCP) con controles de inicio/detención y 6 métricas operativas en vivo. | Retroceso de transmisión en vivo, grabación continua de video, cuadrícula multicámara, control motorizado PTZ y procesamiento de audio. |
-| **Modo Evaluación** | Subida de videos `.mp4` y comparación dual (`Con Cerco` vs. `Escena Completa`) de FPS, ms, % área, % CPU, MB RAM y alertas. | Subida de formatos distintos a `.mp4` o almacenamiento de archivos de video completos en la base de datos. |
+| **Monitoreo en Vivo** | Conexión a una cámara en tiempo real (WebRTC local o flujo IP RTSP/HTTP sobre TCP) con controles de inicio/detención y visualización en vivo de las 8 métricas computacionales (`FPS`, `ms`, `% área`, `% CPU`, `MB RAM`, `% GPU`, `KB/s` y `alertas`). | Retroceso de transmisión en vivo, grabación continua de video, cuadrícula multicámara, control motorizado PTZ y procesamiento de audio. |
+| **Modo Evaluación** | Subida de videos `.mp4` de un dataset público, comparación dual (`Con Cerco` vs. `Escena Completa`) de las 8 métricas computacionales y registro del *Ground Truth* en MongoDB con extracción exclusiva en `.json` para el cálculo automatizado de las 4 métricas de efectividad (`Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`). | Subida de formatos distintos a `.mp4` o almacenamiento de archivos de video completos en la base de datos. |
 | **Cerco Virtual Dinámico** | Trazado manual en cada interacción de un polígono de mínimo 4 y máximo 6 vértices, reajuste arrastrando esquinas en vivo y limpieza del lienzo. | Almacenamiento de cercos preconfigurados en BD, polígonos fuera del rango de 4 a 6 vértices o múltiples cercos simultáneos. |
-| **Detección y Merodeo** | Detección de personas (`class 0`) en CPU y RAM con YOLOv11, seguimiento de rutas con ByteTrack y análisis por tiempo de estancia y trayectoria recurrente. | Requerimiento de GPU dedicada, entrenamiento desde cero, biometría facial o detección de objetos distintos a personas. |
-| **Alertas y Reportes** | Cambio de color del cerco en vivo (Verde, Amarillo, Rojo), captura fotográfica automática `.jpg`, guardado en MongoDB local asociado al usuario, visor modal y exportación `.csv`/`.json`. | Envío de alertas externas por aplicaciones de mensajería (WhatsApp/Telegram), correo electrónico de alertas o sirenas físicas. |
+| **Detección y Merodeo** | Detección de personas (`class 0`) en CPU y RAM con YOLOv11, seguimiento de rutas con ByteTrack y análisis por tiempo de estancia y trayectoria recurrente (sin conteo de giros bruscos). | Requerimiento de GPU dedicada, entrenamiento desde cero, biometría facial, conteo de giros bruscos o detección de objetos distintos a personas. |
+| **Alertas y Reportes** | Cambio de color del cerco en vivo (Verde, Amarillo, Rojo), captura fotográfica automática `.jpg`, guardado en MongoDB local asociado al usuario, visor modal y exportación (`.csv` / `.json`, con `.json` exclusivo para evaluación/Ground Truth). | Envío de alertas externas por aplicaciones de mensajería (WhatsApp/Telegram), correo electrónico de alertas o sirenas físicas. |
 
 ---
 
-## 2. Entorno Operativo y Métricas del Sistema (Capítulo 3 - Tablas 3, 4 y 5)
+## 2. Entorno Operativo, 8 Métricas Computacionales y 4 Métricas de Efectividad (Capítulo 3 - Tablas 3, 4 y 5)
 
 ### Especificaciones de Entorno (Tabla 3)
 * **Cliente (Navegador Web):** Google Chrome, Microsoft Edge o Mozilla Firefox actualizados con soporte para `HTML5 Canvas` y cámara conectada o acceso a red local/campus para monitoreo en vivo.
-* **Servidor (CPU y RAM):** Entorno en contenedor Docker sobre **CPU de mínimo 2 núcleos** y **mínimo 4 GB de memoria RAM**, sin requerir tarjeta gráfica GPU dedicada.
+* **Servidor (CPU y RAM):** Contenedor Docker ejecutándose sobre **CPU de mínimo 2 núcleos** y **mínimo 4 GB de memoria RAM**, sin requerir tarjeta gráfica GPU dedicada *(Anotación técnica: la relación operativa de la métrica `% GPU` frente a `RNF-01` queda registrada como nota técnica a considerar para definición en fases posteriores; en CPU reporta `0.0 %`)*.
 * **Almacenamiento:** Servicio local de base de datos **MongoDB en Docker Compose** dentro del servidor del campus universitario para registrar cuentas de usuario, historial de alertas por usuario, capturas `.jpg` y evaluaciones.
 
-### Catálogo de las 6 Métricas Computacionales Visualizadas en Ambos Modos (Tabla 4)
+### Catálogo de las 8 Métricas Computacionales Visualizadas en Ambos Modos (Tabla 4)
 
 | # | Métrica Mostrada | Unidad | Descripción en Monitoreo en Vivo y Modo Evaluación |
 | :-: | :--- | :---: | :--- |
@@ -34,26 +34,31 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 | **4** | **Uso de Procesador** | `% CPU` | Porcentaje de utilización de la CPU del servidor consumido durante la ejecución (`psutil`). |
 | **5** | **Consumo de Memoria** | `MB RAM` | Cantidad de memoria RAM en megabytes empleada por el servidor durante el análisis (`psutil`). |
 | **6** | **Conteo de Detección y Alerta** | `Entero` | Número total de peatones rastreados en la zona y cantidad de alertas de merodeo confirmadas. |
+| **7** | **Uso de GPU** | `% GPU` | Porcentaje de utilización de la unidad de procesamiento gráfico (GPU) registrado durante el análisis del video (sujeto a anotación técnica respecto a `RNF-01`). |
+| **8** | **Ancho de Banda** | `KB/s` | Tasa de transferencia de datos en kilobytes por segundo consumida por el payload del flujo de video procesado y la telemetría entre cliente y servidor. |
 
-### Catálogo de las 3 Métricas de Efectividad de Detección de Merodeo Peatonal (Tabla 5 de Cap. 3.2)
+### Catálogo de las 4 Métricas de Efectividad Operativa Exclusivas del Modo Evaluación (Tabla 5)
 
-| # | Métrica Mostrada | Unidad | Descripción en Monitoreo en Vivo y Modo Evaluación |
+Evaluadas exclusivamente en la modalidad de evaluación experimental sobre un dataset público específico; los datos del *Ground Truth* se registran con cada alerta y evaluación en MongoDB y se extraen exclusivamente en formato `.json` para el cálculo automatizado de:
+
+| # | Métrica Mostrada | Unidad | Descripción en Modo Evaluación (Dataset Público y Extracción `.JSON`) |
 | :-: | :--- | :---: | :--- |
-| **1** | **Precisión** | Adimensional | Contabiliza los casos donde el sistema activó la alarma dentro de la zona y verifica si el peatón realmente merodeaba (`VP`) frente a falsos positivos (`FP`). Indicador directo de reducción de falsas alarmas. |
-| **2** | **Exhaustividad / Sensibilidad (`Recall`)** | Adimensional | Contrasta el total de eventos reales anotados en el video contra los detectados efectivamente. Demuestra si el cerco virtual conserva completa la silueta sin omitir eventos en los bordes de la ROI. |
-| **3** | **Puntaje F1 (`F1-score`)** | Adimensional | Media armónica entre precisión y exhaustividad para contrastar de forma equilibrada el procesamiento de escena completa frente al cerco virtual dinámico. |
+| **1** | **Precisión** | `Adimensional` | Proporción de alertas activadas dentro de la zona que corresponden a merodeos reales ($TP$) frente al total de alarmas disparadas ($TP + FP$): $\frac{TP}{TP + FP}$. Indicador directo de reducción de falsas alarmas. |
+| **2** | **Sensibilidad (Recall)** | `Adimensional` | Proporción de eventos reales de merodeo anotados en el *Ground Truth* del video detectados efectivamente por el sistema: $\frac{TP}{TP + FN}$. Demuestra si el cerco virtual recortó inadvertidamente a peatones en los bordes. |
+| **3** | **Puntaje F1 (F1-score)** | `Adimensional` | Media armónica entre precisión y sensibilidad: $2 \cdot \frac{\text{Precisión} \cdot \text{Sensibilidad}}{\text{Precisión} + \text{Sensibilidad}}$. Penaliza modelos desbalanceados y contrasta escena completa frente a cerco virtual dinámico. |
+| **4** | **Exactitud (Accuracy)** | `Adimensional` | Proporción total de clasificaciones correctas (merodeos reales alertados $TP$ y peatones normales ignorados sin alerta $TN$) frente al total de casos del *Ground Truth*: $\frac{TP + TN}{TP + TN + FP + FN}$. |
 
 ---
 
 ## 3. Arquitectura por Capas, Componentes UML y Stack Tecnológico (Capítulos 4 y 5)
 
 ### Stack Tecnológico Oficial
-* **Frontend Web:** HTML5, CSS3 y JavaScript ES6 nativo (`cerco_canvas.js`, `monitoreo.js`, `login.js`, `registro.js`, `recuperar.js`, `common.js`).
-* **Lienzo Interactivo:** `HTML5 Canvas` (video + trazado en sesión de 4 a 6 vértices + superposición de cajas YOLO).
+* **Frontend Web:** HTML5, CSS3 y JavaScript ES6 nativo (`cerco_canvas.js`, `umbrales_panel.js`, `monitoreo.js`, `login.js`, `registro.js`, `recuperar.js`, `common.js`).
+* **Lienzo Interactivo:** `HTML5 Canvas` (video + trazado en sesión de 4 a 6 vértices + superposición de cajas YOLO, rutas ByteTrack y semáforo Verde/Amarillo/Rojo).
 * **Backend y API:** Python 3.11 + FastAPI (REST + WebSockets + `ThreadPoolExecutor` dedicado en CPU).
 * **Visión Artificial:** `opencv-python-headless` + `ultralytics` YOLOv11 (`device="cpu"`, `classes=[0]`, `Torch +cpu`).
 * **Adquisición de Video en Vivo:** Cámara local WebRTC (`getUserMedia`) y cámara IP de red RTSP/HTTP (`CapturadorRTSP` con FFmpeg sobre TCP).
-* **Seguimiento y Métricas:** ByteTrack + `psutil`.
+* **Seguimiento y Métricas:** `RastreadorByteTrack` (Kalman 8D + asociación en 2 pasadas sobre coordenadas globales `[0..1]`) + `MonitorTelemetriaProceso` (`psutil`, EMA FPS, ventana móvil `KB/s`, sonda `% GPU`).
 * **Seguridad y Correo:** `bcrypt` (12 rondas) + `PyJWT` (HMAC-SHA256, sesión única no recurrente por cuenta) + `smtplib` (STARTTLS 587 / SSL 465).
 * **Base de Datos:** MongoDB local en Docker Compose + `PyMongo`.
 * **Despliegue y DevOps:** Docker + Docker Compose en el servidor del campus universitario, `.env` + `pydantic-settings`, Git + GitHub (`https://github.com/FaridHinojoza/V.I.git`).
@@ -63,8 +68,8 @@ Documento de referencia técnica destilado de la especificación oficial **`Requ
 * `CercoVirtualEnMemoria`: Mantiene durante la interacción activa los 4 a 6 vértices normalizados `[0.0, 1.0]`, calcula el porcentaje de área con Shoelace, valida pertenencia con Ray-Casting y obtiene el bounding box sin persistir cercos en base de datos.
 * `DetectorYOLOCPU` y `EstrategiaCercoVirtual`: Aíslan la región del cerco aplicando un padding asimétrico (`RNF-02`), escalan `imgsz` dinámicamente a múltiplos de 32 (`160..640`), ejecutan YOLOv11 sobre CPU/RAM (`classes=[0]`), reproyectan al espacio global y filtran con `Point-in-Polygon`.
 * `CapturadorRTSP`: Conecta flujos RTSP/HTTP en CPU mediante FFmpeg sobre TCP con enmascaramiento seguro de credenciales.
-* `MotorVisionYMerodeo`: Integra ByteTrack sobre CPU/RAM, mide las 6 métricas con `psutil`, evalúa tiempo de permanencia y trayectoria recurrente, actualiza el estado del cerco (Verde $\rightarrow$ Amarillo $\rightarrow$ Rojo) y dispara la captura `.jpg` y guardado automático en `alertas` vinculado a `usuario_id`.
-* `EvaluadorExperimentalMP4`: Procesa archivos `.mp4` ejecutando la comparativa dual (`EstrategiaCercoVirtual` vs. `EstrategiaEscenaCompleta`) sobre CPU y RAM, calcula las métricas para cada modo y guarda automáticamente el resultado en `evaluaciones` vinculado a `usuario_id`.
+* `RastreadorByteTrack`, `AnalizadorTrayectoriaRecurrente`, `EvaluadorMerodeo` y `MotorVisionYMerodeo`: Integran seguimiento ByteTrack en coordenadas globales, telemetría de las 8 métricas computacionales con `MonitorTelemetriaProceso`, evaluación de tiempo de permanencia y trayectoria recurrente (deadband, índice de rectitud $S = D/L$ y revisitas en grilla discreta), actualización de umbrales en caliente y máquina de estados del cerco (Verde $\rightarrow$ Amarillo $\rightarrow$ Rojo).
+* `EvaluadorExperimentalMP4`: Procesa archivos `.mp4` ejecutando la comparativa dual (`EstrategiaCercoVirtual` vs. `EstrategiaEscenaCompleta`) sobre CPU y RAM, calcula las 8 métricas computacionales y las 4 métricas de efectividad con *Ground Truth* y guarda automáticamente el resultado en `evaluaciones` vinculado a `usuario_id`.
 
 ---
 
@@ -95,10 +100,11 @@ Registra automáticamente cada evento de merodeo confirmado (estado Rojo) vincul
 | `motivo_alerta` | `String` | Causa de la alerta: exceso de tiempo de permanencia o trayectoria recurrente. |
 | `tiempo_estancia_seg` | `Number` | Tiempo total en segundos que la persona permaneció dentro del cerco. |
 | `captura_jpg` | `String` | Fotografía de evidencia del incidente codificada en formato comprimido (`.jpg` Base64 / URI) para visualización web. |
+| `ground_truth_alerta` | `Object` | Datos del *Ground Truth* del dataset público asociados a la alerta durante las pruebas de evaluación (clasificación `TP`/`FP` y referencia de anotación) para su extracción en formato `.json`. |
 | `fecha_evento` | `DateTime` | Fecha y hora exacta en que se confirmó la alerta de merodeo. |
 
-### 4.3. Colección `evaluaciones` (Tabla 9)
-Conserva las 6 métricas comparativas vinculadas al usuario que ejecutó el análisis de videos `.mp4` en los modos con cerco virtual y escena completa.
+### 4.3. Colección `evaluaciones` (Tabla 10)
+Conserva las 8 métricas computacionales comparativas, los datos del *Ground Truth* del dataset público y las 4 métricas de efectividad operativa (`Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`) vinculadas al usuario que ejecutó el análisis de videos `.mp4` en los modos con cerco virtual y escena completa, para su extracción en formato `.json`.
 
 | Campo | Tipo de Dato | Descripción |
 | :--- | :--- | :--- |
@@ -118,6 +124,19 @@ Conserva las 6 métricas comparativas vinculadas al usuario que ejecutó el aná
 | `detecciones_escena_completa` | `Number` | Cantidad de peatones rastreados en todo el encuadre en el modo de escena completa. |
 | `alertas_con_cerco` | `Number` | Total de eventos de merodeo identificados al procesar con el cerco virtual. |
 | `alertas_escena_completa` | `Number` | Total de eventos de merodeo identificados al procesar la escena completa. |
+| `gpu_pct_con_cerco` | `Number` | Porcentaje promedio de utilización de GPU medido en el modo con cerco virtual. |
+| `gpu_pct_escena_completa` | `Number` | Porcentaje promedio de utilización de GPU medido en el modo de escena completa. |
+| `ancho_banda_kbs_con_cerco` | `Number` | Tasa promedio de transferencia de datos en `KB/s` registrada para el payload en el modo con cerco virtual. |
+| `ancho_banda_kbs_escena_completa` | `Number` | Tasa promedio de transferencia de datos en `KB/s` registrada para el payload en el modo de escena completa. |
+| `ground_truth_dataset` | `Object` | Registro del *Ground Truth* del dataset público en el video evaluado (positivos reales, negativos reales y conteos $TP, FP, FN, TN$ en ambos modos) extraíble en formato `.json`. |
+| `precision_con_cerco` | `Number` | Valor de Precisión ($TP / (TP + FP)$) obtenido en el modo con cerco virtual. |
+| `precision_escena_completa` | `Number` | Valor de Precisión ($TP / (TP + FP)$) obtenido en el modo de escena completa. |
+| `sensibilidad_con_cerco` | `Number` | Valor de Sensibilidad o Recall ($TP / (TP + FN)$) obtenido en el modo con cerco virtual. |
+| `sensibilidad_escena_completa` | `Number` | Valor de Sensibilidad o Recall ($TP / (TP + FN)$) obtenido en el modo de escena completa. |
+| `f1_score_con_cerco` | `Number` | Puntaje F1 (media armónica entre precisión y sensibilidad) obtenido en el modo con cerco virtual. |
+| `f1_score_escena_completa` | `Number` | Puntaje F1 (media armónica entre precisión y sensibilidad) obtenido en el modo de escena completa. |
+| `exactitud_con_cerco` | `Number` | Valor de Exactitud o Accuracy ($(TP + TN) / (TP + TN + FP + FN)$) obtenido en el modo con cerco virtual. |
+| `exactitud_escena_completa` | `Number` | Valor de Exactitud o Accuracy ($(TP + TN) / (TP + TN + FP + FN)$) obtenido en el modo de escena completa. |
 | `fecha_evaluacion` | `DateTime` | Fecha y hora en que se finalizó la prueba comparativa. |
 
 ---
@@ -131,9 +150,9 @@ Conserva las 6 métricas comparativas vinculadas al usuario que ejecutó el aná
 | **Pantalla 1: Inicio de Sesión Única (Figuras 8 y 9)** | `Iniciar Sesión`, `¿Olvidó su Contraseña?`, `Registrarse` | Valida la sesión única por usuario hacia Monitoreo en Vivo (Figura 14), abre Recuperación (Figura 10) o abre Registro de Usuario (Figura 12). |
 | **Pantalla 2: Recuperación de Contraseña (Figuras 10 y 11)** | `Enviar Código de Verificación`, `Actualizar Contraseña`, `Reenviar código`, `Volver al Inicio de Sesión` | Envía el código al correo, actualiza la clave en la base de datos y regresa a Inicio de Sesión (Figura 8). |
 | **Pantalla 3: Registro de Usuario (Figuras 12 y 13)** | `Registrar Usuario`, `Mostrar`, `Volver al Inicio de Sesión` | Valida unicidad de usuario y correo, verifica coincidencia de claves, guarda la cuenta con Bcrypt sin roles en MongoDB y regresa a Inicio de Sesión (`/login?registrado=1`). |
-| **Pantalla 4: Monitoreo en Vivo (Figuras 14, 15 y 16)** | `Iniciar/Detener Cámara`, `Dibujar/Cerrar/Editar/Limpiar Cerco`, `Aplicar Umbrales`, `Ver Captura` | Conecta la cámara (local o RTSP), define de 4 a 6 vértices, muestra las 6 métricas en vivo, guarda alertas por usuario y abre el visor (Figura 17) o navega por pestañas. |
+| **Pantalla 4: Monitoreo en Vivo (Figuras 14, 15 y 16)** | `Iniciar/Detener Cámara`, `Dibujar/Cerrar/Editar/Limpiar Cerco`, `Aplicar Umbrales`, `Ver Captura` | Conecta la cámara (local o RTSP), define de 4 a 6 vértices, muestra las 8 métricas computacionales en vivo, guarda alertas por usuario y abre el visor (Figura 17) o navega por pestañas. |
 | **Pantalla 5: Visor Ampliado de Captura (Figura 17)** | `Descargar Imagen .JPG`, `Cerrar`, `X` | Muestra la captura `.jpg` ampliada con sus datos desde MongoDB local, permite descargarla y regresa a Pantalla 4 o Pantalla 7. |
-| **Pantalla 6: Modo Evaluación Experimental (Figuras 18, 19 y 20)** | `Seleccionar/Cambiar Video .MP4`, `Limpiar Cerco`, `Ejecutar Comparativa Dual`, `Descargar .CSV / .JSON` | Carga el video `.mp4`, exige trazar de 4 a 6 vértices, compara las 6 métricas, guarda automáticamente vinculado al usuario en BD y descarga reportes. |
+| **Pantalla 6: Modo Evaluación Experimental (Figuras 18, 19 y 20)** | `Seleccionar/Cambiar Video .MP4`, `Limpiar Cerco`, `Ejecutar Comparativa Dual`, `Descargar .JSON` | Carga el video `.mp4`, exige trazar de 4 a 6 vértices, compara las 8 métricas computacionales y 4 de efectividad con *Ground Truth*, guarda automáticamente vinculado al usuario en BD y descarga reporte `.json`. |
 | **Pantalla 7: Historial de Alertas y Reportes (Figuras 21 y 22)** | `Aplicar Filtro`, `Ver Captura`, `Ampliar Captura`, `Exportar .CSV / .JSON` | Filtra el historial propio del usuario en MongoDB local, previsualiza la foto `.jpg` en el panel lateral, abre la Pantalla 5 y descarga reportes. |
 
 ### 5.2. Rutas REST y Canales WebSocket Oficiales (Tabla 11)
@@ -145,8 +164,8 @@ Conserva las 6 métricas comparativas vinculadas al usuario que ejecutó el aná
 | `/api/auth/recuperar` | `POST / HTTP` | Generar el código temporal de recuperación vía SMTP y actualizar la contraseña en la base de datos. |
 | `/api/auth/registro` | `POST / HTTP` | Validar unicidad de usuario y correo, encriptar la contraseña con Bcrypt y registrar la nueva cuenta sin roles en MongoDB. |
 | `/api/auth/verificar` | `GET / HTTP` | Verificar la vigencia del token JWT y de la sesión única activa para guardias de navegación. |
-| `/ws/monitoreo` | `WebSocket` | Recibir el cerco de 4 a 6 vértices, fotogramas/RTSP y umbrales de la sesión, y transmitir detecciones, las 6 métricas y alertas en vivo. |
-| `/api/evaluacion/mp4` | `POST / HTTP` | Subir el video `.mp4`, ejecutar la comparativa dual en CPU y RAM y guardar las 6 métricas asociadas al usuario en `evaluaciones`. |
+| `/ws/monitoreo` | `WebSocket` | Recibir el cerco de 4 a 6 vértices, fotogramas/RTSP y umbrales (`actualizar_umbrales`) de la sesión, y transmitir detecciones, las 8 métricas computacionales, `estado_cerco` y alertas en vivo. |
+| `/api/evaluacion/mp4` | `POST / HTTP` | Subir el video `.mp4`, ejecutar la comparativa dual en CPU y RAM y guardar las 8 métricas computacionales, *Ground Truth* y 4 de efectividad asociadas al usuario en `evaluaciones`. |
 | `/api/alertas` | `GET / HTTP` | Consultar el listado histórico de alertas pertenecientes al usuario autenticado y sus capturas fotográficas `.jpg`. |
 | `/api/reportes/exportar` | `GET / HTTP` | Descargar los registros de alertas y métricas de evaluación del usuario autenticado en formato `.csv` o `.json`. |
 

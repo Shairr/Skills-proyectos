@@ -13,8 +13,8 @@ Este documento constituye la **fuente oficial destilada de ingeniería, desarrol
 | **Enlace Web de Consulta** | [https://docs.google.com/document/d/1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs/edit](https://docs.google.com/document/d/1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs/edit) |
 | **Comando CLI de Sincronización** | `gdocs readonly read 1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs --comments=false` |
 | **Repositorio de Código Fuente** | [https://github.com/FaridHinojoza/V.I.git](https://github.com/FaridHinojoza/V.I.git) |
-| **Especificación Base de Requisitos** | `Requisitos_Sistema_VI` V 1.1 - 22/11/2026 (`1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`) |
-| **Estado del Desarrollo al 25/11/2026** | Historias US-01, US-02, US-03, US-04 y US-11 implementadas, probadas e integradas (5 de 11 completadas, más adquisición dual WebRTC y RTSP sobre TCP) |
+| **Especificación Base de Requisitos** | `Requisitos_Sistema_VI` V 1.2 - 26/11/2026 (`1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`) |
+| **Estado del Desarrollo al 02/12/2026** | Historias US-01, US-02, US-03, US-04, US-05, US-06, US-07 y US-11 implementadas, probadas e integradas (8 de 11 completadas, más extensión EXT-01 de adquisición dual WebRTC y RTSP sobre TCP) |
 
 ---
 
@@ -26,11 +26,11 @@ Este documento constituye la **fuente oficial destilada de ingeniería, desarrol
 | **US-02** | EP-01 | Conexión de cámara en tiempo real (WebRTC local y flujo IP RTSP/TCP) con controles de inicio y detención. | RF-03, RNF-01, RNF-08 | CP-02 | **Implementada e Integrada** | Subsistema de adquisición continua de flujo de video en vivo y canal asíncrono por WebSockets. |
 | **US-03** | EP-01 | Delimitación interactiva de cerco virtual en memoria de cuatro a seis vértices sobre HTML5 Canvas. | RF-04, RF-05, RF-06, RNF-04, RNF-05 | CP-03 | **Implementada e Integrada** | **Núcleo de la contribución**: Formulación matemática poligonal, Shoelace, Ray-Casting y dinamismo manual. |
 | **US-04** | EP-02 | Inferencia YOLOv11 sobre CPU y memoria RAM aislando el área del cerco virtual sin recortar personas. | RF-07, RNF-01, RNF-02, RNF-04 | CP-04 | **Implementada e Integrada** | **Etapa pre-inferencia implementada**: Padding asimétrico superior, escalado dinámico `imgsz` múltiplo de 32 y filtrado exacto Ray-Casting. |
-| **US-05** | EP-02 | Seguimiento continuo de peatones con ByteTrack y telemetría de las seis métricas operativas. | RF-08, RF-11, RNF-01 | CP-04 | Planificada (Siguiente) | Mecanismo de rastreo cinemático liviano por ID y cálculo temporal de FPS, latencia y recursos. |
-| **US-06** | EP-03 | Motor de merodeo por tiempo de permanencia acumulado y trayectorias recurrentes. | RF-09, RNF-01 | CP-05 | Planificada | Modelo algorítmico espacio-temporal de merodeo y análisis cinemático del desplazamiento peatonal. |
-| **US-07** | EP-03 | Deslizadores de umbrales en vivo sin reiniciar video y máquina de estados finitos del cerco. | RF-10, RF-12 | CP-05 | Planificada | Dinamismo de umbrales en caliente y máquina de estados Normal, En Observación y Alerta Confirmada. |
-| **US-08** | EP-03 | Captura automática de evidencia visual en formato JPEG y almacenamiento en MongoDB local. | RF-13, RF-14, RNF-07 | CP-06 | Planificada | Subsistema de registro de alertas por usuario y generación de evidencia forense validable. |
-| **US-09** | EP-04 | Modo de evaluación experimental para archivos MP4 con comparativa dual de métricas. | RF-15, RNF-06, RNF-07 | CP-07 | Planificada | **Metodología experimental**: Comparativa controlada Con Cerco Virtual frente a Escena Completa. |
+| **US-05** | EP-02 | Seguimiento continuo de peatones con ByteTrack y telemetría de las ocho métricas computacionales (V 1.2). | RF-08, RF-11, RNF-01 | CP-04 | **Implementada e Integrada** | Rastreador ByteTrack (Kalman 8D en coordenadas globales `[0..1]`, 2 pasadas) y telemetría en vivo de las 8 métricas computacionales (`FPS`, `ms`, `% área`, `% CPU`, `MB RAM`, `% GPU`, `KB/s`, `peatones/alertas`). |
+| **US-06** | EP-03 | Motor de merodeo por tiempo de permanencia acumulado y trayectorias recurrentes. | RF-09, RNF-01 | CP-05 | **Implementada e Integrada** | Modelo algorítmico espacio-temporal de merodeo (permanencia con tolerancia a oclusión de 3.0 s + deadband, índice de rectitud $S = D/L$ y revisitas en grilla discreta sin giros bruscos). |
+| **US-07** | EP-03 | Deslizadores de umbrales en vivo sin reiniciar video y máquina de estados finitos del cerco. | RF-10, RF-12 | CP-05 | **Implementada e Integrada** | Dinamismo de umbrales en caliente (`5..60 s`, sensibilidad Baja/Media/Alta) y máquina de estados Verde, Amarillo y Rojo sin perder pistas ni flujo RTSP. |
+| **US-08** | EP-03 | Captura automática de evidencia visual en formato JPEG y almacenamiento en MongoDB local. | RF-13, RF-14, RNF-07 | CP-06 | Planificada (Siguiente) | Subsistema de registro de alertas por usuario y generación de evidencia forense validable. |
+| **US-09** | EP-04 | Modo de evaluación experimental para archivos MP4 con comparativa dual de 8 métricas computacionales y 4 de efectividad en `.json`. | RF-15, RNF-06, RNF-07 | CP-07 | Planificada | **Metodología experimental**: Comparativa controlada Con Cerco Virtual frente a Escena Completa con *Ground Truth* y exportación `.json`. |
 | **US-10** | EP-04 | Historial de alertas con filtros, descarga de reportes estructurados en CSV o JSON y despliegue Docker Compose. | RF-16, RNF-08 | CP-08 | Planificada | Consolidación de resultados numéricos para la discusión experimental y reproducibilidad en contenedor. |
 | **US-11** | EP-02 | Registro directo de usuarios sin jerarquía de roles, propiedad por `usuario_id` y servicio SMTP. | RF-17, RNF-03, RNF-08 | CP-09 | **Implementada e Integrada** | Aislamiento multi-investigador sin roles jerárquicos sobre MongoDB local en Docker Compose. |
 
@@ -79,28 +79,34 @@ Donde $K$ contabiliza las intersecciones de una semirrecta horizontal hacia el i
 * **Elección del detector YOLOv11 frente a YOLOv12 y YOLOX:** Se seleccionó YOLOv11 en variantes ligeras a medianas según la capacidad del procesador frente a YOLOv12 —cuyas capas centradas en atención incrementan la demanda de memoria y reducen la velocidad en CPU con tamaño de lote unitario— y frente a YOLOX-S —que presenta mayor brecha de precisión promedio en peatones lejanos o de baja escala—. YOLOv11 incorpora atención espacial paralela favorable ante oclusiones parciales, mantiene puntajes de confianza estables que evitan cambios espurios de identidad y se integra de forma nativa con pesos COCO sin requerir ajuste fino por cámara.
 * **Elección del rastreador ByteTrack frente a OC-SORT:** Se adoptó ByteTrack por su asociación cinemática en dos etapas basada en intersección sobre unión y filtro de Kalman que rescata detecciones verdaderas de baja confianza durante oclusiones parciales prescindiendo de redes pesadas de reidentificación visual, ofreciendo integración nativa directa en la tubería de seguimiento de Ultralytics.
 
-### 3.6. Máquina de Estados Finitos de Vigilancia del Cerco (US-03, US-07)
-El cerco virtual opera bajo una máquina de estados determinista de tres niveles cromáticos:
-* **Estado Normal en color verde:** Cerco activo cerrado de cuatro a seis vértices sin peatones en condición sospechosa.
-* **Estado en Observación en color amarillo:** Uno o más peatones incluidos dentro del polígono cuyos tiempos de estancia o desplazamiento satisfacen $0 < t \le t_{\text{umbral}}$.
-* **Estado de Alerta Confirmada en color rojo:** La permanencia acumulada de un mismo identificador supera el umbral configurado $t > t_{\text{umbral}}$ o se verifica una trayectoria recurrente, disparando la captura fotográfica JPEG y la persistencia automática en MongoDB local dentro de Docker Compose.
+### 3.6. Seguimiento Cinemático ByteTrack y Detección Geométrica de Merodeo (US-05, US-06, US-07)
+* **Seguimiento en Coordenadas Globales (`RastreadorByteTrack` — US-05):** Emplea un filtro de Kalman de ocho dimensiones `[cx, cy, w, h, vx, vy, vw, vh]` sobre coordenadas reproyectadas en `[0, 1]` con asociación bipartita en dos pasadas (confianza alta $\ge 0.35$ y recuperación en segunda pasada $0.15 \le \text{conf} < 0.35$), preservando la continuidad de identidad (`track_id`) incluso cuando el operador arrastra vértices del cerco en vivo.
+* **Detección de Trayectoria Recurrente sin Giros Bruscos (`AnalizadorTrayectoriaRecurrente` — US-06):** Aplica filtrado espacial *deadband* ($\delta_{\text{paso}} = 0.008$) para suprimir *jitter* de cajas en peatones inmóviles, calcula la longitud recorrida acumulada $L$, el desplazamiento neto $D$, el índice de rectitud $S = D / L$ y las revisitas no consecutivas sobre una grilla discreta normalizada de celda $0.06$, diferenciando tres niveles de sensibilidad (`Baja`, `Media`, `Alta`) y evitando el conteo de giros bruscos excluido del alcance.
+* **Evaluación de Permanencia y Umbrales en Caliente (`EvaluadorMerodeo` — US-06, US-07):** Acumula `tiempo_estancia_seg` con tolerancia ante oclusiones breves de $3.0\text{ s}$, permite actualizar atómicamente en vivo el umbral de permanencia ($5\text{ s}$ a $60\text{ s}$) y la sensibilidad de trayectoria sin reiniciar el flujo de video ni perder pistas activas, y gobierna la máquina de estados finitos de tres niveles cromáticos del cerco:
+  * **Estado Normal en color verde:** Cerco activo cerrado de cuatro a seis vértices sin peatones en condición sospechosa.
+  * **Estado en Observación en color amarillo:** Uno o más peatones incluidos dentro del polígono cuyos tiempos de estancia o desplazamiento satisfacen $0 < t \le t_{\text{umbral}}$.
+  * **Estado de Alerta Confirmada en color rojo:** La permanencia acumulada de un mismo identificador supera el umbral configurado $t > t_{\text{umbral}}$ o se verifica una trayectoria recurrente, disparando el conteo deduplicado de alertas y preparando la captura fotográfica JPEG y persistencia en MongoDB local (US-08).
 
 ---
 
-## 4. Telemetría Operativa, Métricas de Efectividad y Evaluación Experimental Dual (Capítulo 3.2 y US-09)
+## 4. Telemetría Operativa, Métricas de Efectividad y Evaluación Experimental Dual (Capítulo 3.2 V 1.2 y US-09)
 
-### 4.1. Seis Métricas Computacionales Operativas en Tiempo Real (RF-11, Tabla 4)
-1. **Velocidad de Procesamiento en FPS:** Tasa efectiva de cuadros procesados por segundo.
-2. **Tiempo de Inferencia en milisegundos:** Latencia por fotograma de las etapas de detección y seguimiento.
+### 4.1. Ocho Métricas Computacionales Operativas en Tiempo Real (RF-11, Tabla 4 V 1.2)
+1. **Velocidad de Procesamiento en FPS:** Tasa efectiva de cuadros procesados por segundo con suavizado exponencial EMA ($\alpha = 0.25$).
+2. **Tiempo de Inferencia en milisegundos:** Latencia por fotograma sumando detector YOLOv11 y rastreador ByteTrack.
 3. **Área Procesada en porcentaje:** Proporción del cuadro cubierta por el polígono de cuatro a seis vértices frente al total de la imagen.
-4. **Uso de Procesador en porcentaje de CPU:** Carga instantánea del servidor medida mediante `psutil`.
-5. **Consumo de Memoria en megabytes de RAM:** Memoria residente demandada por el proceso servidor.
-6. **Conteo Peatonal y Alertas en valores enteros:** Individuos rastreados dentro de la zona activa y eventos de merodeo confirmados.
+4. **Uso de Procesador en porcentaje de CPU:** Carga normalizada del proceso servidor medida mediante `psutil`.
+5. **Consumo de Memoria en megabytes de RAM:** Memoria residente RSS demandada por el proceso servidor.
+6. **Conteo Peatonal y Alertas en valores enteros:** Individuos rastreados dentro de la zona activa y eventos de merodeo confirmados deduplicados.
+7. **Uso de GPU en porcentaje de GPU:** Porcentaje de utilización de la unidad gráfica (`0.0 %` en operación CPU bajo `RNF-01`, sujeto a anotación técnica).
+8. **Ancho de Banda en KB/s:** Tasa de transferencia en kilobytes por segundo medida sobre ventana móvil de $2.0\text{ s}$ para el payload real de video procesado y telemetría.
 
-### 4.2. Tres Métricas de Efectividad en la Detección de Merodeo Peatonal (Tabla 5 de Requisitos V 1.1)
-1. **Precisión adimensional:** Proporción de alarmas verdaderas respecto al total de alarmas emitidas dentro de la zona, cuantificando directamente la reducción de falsas alarmas.
-2. **Exhaustividad o sensibilidad adimensional:** Proporción de eventos reales anotados que son efectivamente detectados, permitiendo verificar que el margen asimétrico del cerco virtual no ampute ni omita peatones en los bordes de la región de interés.
-3. **Puntaje F1 adimensional:** Media armónica entre precisión y exhaustividad para contrastar de forma equilibrada el procesamiento de escena completa frente al cerco virtual dinámico sobre conjuntos como IITB-Corridor, MOT17 y MOT20, junto con métricas de continuidad de identidad como MOTA, IDF1 e intercambios de identidad.
+### 4.2. Cuatro Métricas de Efectividad Operativa Exclusivas del Modo Evaluación (Tabla 5 de Requisitos V 1.2)
+Evaluadas exclusivamente en el Modo Evaluación (`.mp4`) sobre datasets públicos con registro de *Ground Truth* en MongoDB y extracción en formato `.json`:
+1. **Precisión adimensional:** $\frac{TP}{TP + FP}$, cuantificando la reducción de falsas alarmas.
+2. **Sensibilidad o Recall adimensional:** $\frac{TP}{TP + FN}$, verificando que el margen asimétrico del cerco virtual no ampute ni omita peatones en los bordes de la región de interés.
+3. **Puntaje F1 adimensional:** $2 \cdot \frac{\text{Precisión} \cdot \text{Sensibilidad}}{\text{Precisión} + \text{Sensibilidad}}$, contrastando equilibradamente escena completa frente a cerco virtual dinámico.
+4. **Exactitud o Accuracy adimensional:** $\frac{TP + TN}{TP + TN + FP + FN}$, midiendo la proporción global de clasificaciones correctas sobre el conjunto evaluado.
 
 ### 4.3. Diseño Experimental Dual sobre Secuencias MP4 y Adquisición Dual en Vivo
 * **Adquisición en vivo (`US-02` e integración RTSP):** Soporta tanto dispositivos locales mediante WebRTC como cámaras IP en red mediante flujo RTSP sobre transporte TCP sin búfer para evitar pérdida de fotogramas clave en entornos contenerizados.

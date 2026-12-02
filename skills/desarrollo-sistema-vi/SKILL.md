@@ -6,7 +6,7 @@ description: >-
   mediante vision artificial y cercos virtuales dinamicos. Gobierna la construccion del backend
   (Python 3.11, FastAPI, WebSockets, OpenCV headless, Ultralytics YOLOv11 en CPU, ByteTrack, RTSP TCP,
   psutil, Bcrypt, PyJWT, smtplib, PyMongo/MongoDB en Docker Compose) y frontend (HTML5, CSS3, JS ES6,
-  HTML5 Canvas) bajo cumplimiento estricto de Requisitos_Sistema_VI V 1.1 (RF-01 a RF-17, RNF-01 a RNF-08,
+  HTML5 Canvas) bajo cumplimiento estricto de Requisitos_Sistema_VI V 1.2 (RF-01 a RF-17, RNF-01 a RNF-08,
   US-01 a US-11 y CP-01 a CP-09).
 ---
 
@@ -16,7 +16,7 @@ Esta *skill* gobierna todas las decisiones de arquitectura, programación, prueb
 
 > [!IMPORTANT]
 > **AISLAMIENTO DE CONTEXTO Y FUENTE ÚNICA DE VERDAD:**  
-> Este proyecto está dedicado **100 % a la ingeniería y construcción de la aplicación de software V.I**. Todo desarrollo, endpoint, vista o prueba unitaria debe cumplir estrictamente la especificación del documento oficial **`Requisitos_Sistema_VI` (V 1.1)** (Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`) y sincronizarse con **`DesarrolloHistoriasUsuario`** (Google Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`).  
+> Este proyecto está dedicado **100 % a la ingeniería y construcción de la aplicación de software V.I**. Todo desarrollo, endpoint, vista o prueba unitaria debe cumplir estrictamente la especificación del documento oficial **`Requisitos_Sistema_VI` (V 1.2)** (Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`) y sincronizarse con **`DesarrolloHistoriasUsuario`** (Google Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`).  
 > Para optimizar tokens, consulta los detalles específicos bajo demanda en:
 > * [Arquitectura, Stack, Diccionario de Datos, Interfaces y Modelos (Capítulos 1 al 7, 11 y 12)](references/arquitectura_y_datos_vi.md)
 > * [Requisitos Funcionales, No Funcionales, Historias de Usuario y Casos de Prueba (Capítulos 8 al 10)](references/requisitos_funcionales_y_no_funcionales.md)
@@ -26,7 +26,7 @@ Esta *skill* gobierna todas las decisiones de arquitectura, programación, prueb
 
 ## 1. Reglas Inviolables del Dominio y Restricciones Operativas (Guardrails)
 
-El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 13 reglas de diseño y desarrollo definidas en `Requisitos_Sistema_VI` V 1.1 y los estándares de ingeniería del proyecto:
+El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 13 reglas de diseño y desarrollo definidas en `Requisitos_Sistema_VI` V 1.2 y los estándares de ingeniería del proyecto:
 
 1. **Ejecución Exclusiva en CPU y Memoria RAM (`RNF-01`):**
    * Todo el pipeline de visión artificial (captura WebRTC/RTSP TCP, recorte ROI con OpenCV headless, detección con Ultralytics YOLOv11 `device="cpu"` y seguimiento con ByteTrack) debe ejecutarse íntegramente sobre **CPU y memoria RAM** (mínimo 2 núcleos y 4 GB RAM en contenedor Docker sobre `torch+cpu`), sin depender de GPU dedicada ni librerías CUDA.
@@ -50,21 +50,23 @@ El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 
      * *Estado Normal (Verde):* Cerco cerrado de 4 a 6 vértices sin peatones en condición sospechosa.
      * *Estado en Observación (Amarillo):* Peatón dentro del polígono contabilizando tiempo de estancia y trayectoria.
      * *Estado de Alerta Confirmada (Rojo):* Peatón supera el umbral de tiempo o de trayectoria recurrente $\rightarrow$ dispara captura `.jpg` y guardado automático en MongoDB local asociado a `usuario_id`.
-6. **Telemetría Obligatoria de las 6 Métricas Operativas y Métricas de Efectividad (`RF-11`):**
-   * Tanto en Monitoreo en Vivo como en Modo Evaluación (`.mp4`), el sistema calcula con `psutil`/timers y muestra en pantalla exactamente estas **6 métricas operativas**:
+6. **Telemetría Obligatoria de las 8 Métricas Computacionales y 4 Métricas de Efectividad (`RF-11`, `RF-15`):**
+   * Tanto en Monitoreo en Vivo como en Modo Evaluación (`.mp4`), el sistema calcula con `psutil`/timers y muestra en pantalla estas **8 métricas computacionales**:
      1. **Velocidad de Procesamiento (`FPS`)**: Cuadros por segundo.
      2. **Tiempo de Inferencia (`ms`)**: Milisegundos por fotograma (detector + rastreador).
      3. **Área Procesada (`%`)**: Porcentaje del fotograma cubierto por el cerco de 4 a 6 vértices frente al 100 % del cuadro (Shoelace).
      4. **Uso de Procesador (`% CPU`)**: Porcentaje de CPU del servidor.
      5. **Consumo de Memoria (`MB RAM`)**: Megabytes de RAM empleados por el servidor.
      6. **Conteo de Detección y Alerta (`Entero`)**: Peatones rastreados en la zona y alertas confirmadas.
-   * Adicionalmente contempla las 3 métricas adimensionales de efectividad de detección del merodeo (Cap. 3.2 Tabla 5): **Precisión**, **Exhaustividad (`Recall`)** y **Puntaje F1 (`F1-score`)**.
+     7. **Uso de GPU (`% GPU`)**: Porcentaje de utilización de GPU (sujeto a anotación técnica respecto a `RNF-01`; `0.0 %` en CPU).
+     8. **Ancho de Banda (`KB/s`)**: Tasa de transferencia en kilobytes por segundo consumida por el payload de video procesado y telemetría.
+   * **Exclusivamente en Modo Evaluación (`.mp4`)** sobre un dataset público, el sistema registra los datos del *Ground Truth* junto con cada alerta y evaluación en MongoDB local para su extracción exclusiva en formato `.json` y el cálculo automatizado de las **4 métricas de efectividad operativa**: **Precisión**, **Sensibilidad (Recall)**, **Puntaje F1 (F1-score)** y **Exactitud (Accuracy)**.
 7. **Modalidad de Evaluación Experimental Dual Exclusiva para `.MP4` (`RF-15`, `RNF-06`, `RNF-07`):**
    * Solo acepta archivos con extensión `.mp4`.
    * Exige trazar el cerco de 4 a 6 vértices sobre el primer fotograma antes de habilitar el botón **Ejecutar Comparativa Dual**.
-   * Compara `Con Cerco Virtual` vs. `Escena Completa` midiendo las 6 métricas, guarda automáticamente el documento comparativo vinculado a `usuario_id` en la colección `evaluaciones` de MongoDB local (nunca guarda el archivo `.mp4` en la base de datos) y habilita exportación en `.csv` y `.json`.
+   * Compara `Con Cerco Virtual` vs. `Escena Completa` midiendo las 8 métricas computacionales, registra el *Ground Truth* del dataset público junto a cada alerta y documento vinculado a `usuario_id` en `evaluaciones` de MongoDB local (nunca guarda el archivo `.mp4` en la base de datos) y habilita la extracción en formato `.json` para calcular `Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`.
 8. **Apego Estricto a la Planificación e Historias de Usuario (`US-01` a `US-11`):**
-   * El desarrollo debe avanzar estrictamente según la historia de usuario (`US-XX`) en curso acordada en la planificación (actualmente integradas `US-01`, `US-02`, `US-03`, `US-04` y `US-11`; siguiente en cola: `US-05`).
+   * El desarrollo debe avanzar estrictamente según la historia de usuario (`US-XX`) en curso acordada en la planificación (actualmente integradas `US-01`, `US-02`, `US-03`, `US-04`, `US-05`, `US-06`, `US-07`, `US-11` y extensión `EXT-01` — 8 de 11 historias completadas; siguiente en cola: **`US-08`**).
    * Prohibido adelantar o improvisar funcionalidades no aprobadas que correspondan a historias posteriores.
 9. **Esquema Cerrado de 3 Colecciones en MongoDB Local en Docker Compose (Cero Tablas Nuevas):**
    * El modelo de datos en el servidor del campus universitario está cerrado exclusivamente a las 3 colecciones oficiales: `usuarios`, `alertas` y `evaluaciones`.
@@ -94,14 +96,14 @@ V.I/
 │   └── app/
 │       ├── main.py              # Punto de entrada FastAPI, CSP y montaje estático de frontend/
 │       ├── core/                # config.py (.env), security.py (JWT/Bcrypt), concurrency.py (vi_yolo_cpu) y telemetry.py (psutil)
-│       ├── domain/              # cerco_virtual.py (4-6 vértices, Shoelace, Ray-Casting), reglas_merodeo.py, metricas.py y ports.py
-│       ├── vision/              # yolo_detector.py (DetectorYOLOCPU), estrategias_roi.py (Cerco/Escena), capturador_rtsp.py, ByteTrack
+│       ├── domain/              # cerco_virtual.py (4-6 vértices, Shoelace, Ray-Casting), reglas_merodeo.py, trayectoria_recurrente.py, metricas.py y ports.py
+│       ├── vision/              # yolo_detector.py (DetectorYOLOCPU), estrategias_roi.py (Cerco/Escena), capturador_rtsp.py, tracker_bytetrack.py y motor_vision.py
 │       ├── application/         # gestor_sesion.py (registro, login único, SMTP), evaluador_mp4.py y exportador_reportes.py
 │       ├── infrastructure/      # repositorio_mongodb.py (usuarios, alertas, evaluaciones con usuario_id) y servicio_correo.py
 │       └── api/                 # routes_auth.py (/login, /logout, /recuperar, /registro, /verificar), routes_ws_monitoreo.py, schemas.py
-├── frontend/                    # login.html, registro.html, recuperar.html, monitoreo.html, js/components/cerco_canvas.js, js/monitoreo.js
+├── frontend/                    # login.html, registro.html, recuperar.html, monitoreo.html, js/components/cerco_canvas.js, umbrales_panel.js, js/monitoreo.js
 ├── scripts/                     # Scripts de inicialización de MongoDB
-├── tests/                       # Suite unitaria e integral (CP-01 a CP-09: test_us01..test_us04, test_us11_registro, etc.)
+├── tests/                       # Suite unitaria e integral (CP-01 a CP-09: test_us01..test_us07, test_us11_registro, etc.)
 ├── DESIGN.md                    # Sistema de diseño visual de la interfaz web
 ├── Dockerfile & docker-compose.yml
 └── requirements.txt
