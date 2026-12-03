@@ -66,7 +66,7 @@ El agente **TIENE ESTRICTAMENTE PROHIBIDO** violar cualquiera de las siguientes 
    * Exige trazar el cerco de 4 a 6 vértices sobre el primer fotograma antes de habilitar el botón **Ejecutar Comparativa Dual**.
    * Compara `Con Cerco Virtual` vs. `Escena Completa` midiendo las 8 métricas computacionales, registra el *Ground Truth* del dataset público junto a cada alerta y documento vinculado a `usuario_id` en `evaluaciones` de MongoDB local (nunca guarda el archivo `.mp4` en la base de datos) y habilita la extracción en formato `.json` para calcular `Precisión`, `Sensibilidad`, `Puntaje F1` y `Exactitud`.
 8. **Apego Estricto a la Planificación e Historias de Usuario (`US-01` a `US-11`):**
-   * El desarrollo debe avanzar estrictamente según la historia de usuario (`US-XX`) en curso acordada en la planificación (actualmente integradas `US-01`, `US-02`, `US-03`, `US-04`, `US-05`, `US-06`, `US-07`, `US-11` y extensión `EXT-01` — 8 de 11 historias completadas; siguiente en cola: **`US-08`**).
+   * El desarrollo debe avanzar estrictamente según la historia de usuario (`US-XX`) en curso acordada en la planificación (implementadas `US-01`, `US-02`, `US-03`, `US-04`, `US-05`, `US-06`, `US-07`, `US-08`, `US-09`, `US-11` y extensión `EXT-01` — 10 de 11 historias completadas; siguiente en cola: **`US-10`**).
    * Prohibido adelantar o improvisar funcionalidades no aprobadas que correspondan a historias posteriores.
 9. **Esquema Cerrado de 3 Colecciones en MongoDB Local en Docker Compose (Cero Tablas Nuevas):**
    * El modelo de datos en el servidor del campus universitario está cerrado exclusivamente a las 3 colecciones oficiales: `usuarios`, `alertas` y `evaluaciones`.
@@ -97,13 +97,13 @@ V.I/
 │       ├── main.py              # Punto de entrada FastAPI, CSP y montaje estático de frontend/
 │       ├── core/                # config.py (.env), security.py (JWT/Bcrypt), concurrency.py (vi_yolo_cpu) y telemetry.py (psutil)
 │       ├── domain/              # cerco_virtual.py (4-6 vértices, Shoelace, Ray-Casting), reglas_merodeo.py, trayectoria_recurrente.py, metricas.py y ports.py
-│       ├── vision/              # yolo_detector.py (DetectorYOLOCPU), estrategias_roi.py (Cerco/Escena), capturador_rtsp.py, tracker_bytetrack.py y motor_vision.py
-│       ├── application/         # gestor_sesion.py (registro, login único, SMTP), evaluador_mp4.py y exportador_reportes.py
+│       ├── vision/              # yolo_detector.py (DetectorYOLOCPU), estrategias_roi.py (Cerco/Escena), capturador_rtsp.py, tracker_bytetrack.py, motor_vision.py y captura_alerta.py
+│       ├── application/         # gestor_sesion.py (registro, login único, SMTP), servicio_alertas.py, evaluador_mp4.py y exportador_reportes.py
 │       ├── infrastructure/      # repositorio_mongodb.py (usuarios, alertas, evaluaciones con usuario_id) y servicio_correo.py
-│       └── api/                 # routes_auth.py (/login, /logout, /recuperar, /registro, /verificar), routes_ws_monitoreo.py, schemas.py
-├── frontend/                    # login.html, registro.html, recuperar.html, monitoreo.html, js/components/cerco_canvas.js, umbrales_panel.js, js/monitoreo.js
+│       └── api/                 # routes_auth.py, routes_alertas.py, routes_evaluacion.py, routes_ws_monitoreo.py, schemas.py
+├── frontend/                    # login.html, registro.html, recuperar.html, monitoreo.html, evaluacion.html, css/visor_alerta.css, evaluacion.css, js/components/{cerco_canvas,umbrales_panel,alertas_panel}.js, js/{monitoreo,evaluacion}.js
 ├── scripts/                     # Scripts de inicialización de MongoDB
-├── tests/                       # Suite unitaria e integral (CP-01 a CP-09: test_us01..test_us07, test_us11_registro, etc.)
+├── tests/                       # Suite unitaria e integral (CP-01 a CP-09: test_us01..test_us09, test_us11_registro, etc.)
 ├── DESIGN.md                    # Sistema de diseño visual de la interfaz web
 ├── Dockerfile & docker-compose.yml
 └── requirements.txt

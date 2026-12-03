@@ -15,7 +15,7 @@
   "gdocs_development_stories": {
     "document_id": "1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs",
     "name": "DesarrolloHistoriasUsuario",
-    "version": "V 1.2 (US-01 a US-07, US-11 y EXT-01 Integradas - 02/12/2026)",
+    "version": "V 1.3 (US-01 a US-09, US-11 y EXT-01 Implementadas - 10 de 11 - 02/12/2026)",
     "distilled_files": [
       "skills/redaccion-cientifica-espe/references/desarrollo_sistema_historias.md",
       "skills/desarrollo-sistema-vi/references/protocolo_documentacion_historias.md"
@@ -135,5 +135,5 @@
       "size_bytes": 43921
     }
   },
-  "last_updated_utc": "2026-12-02T17:36:30.376481+00:00"
+  "last_updated_utc": "2026-12-03T01:01:00+00:00"
 }
