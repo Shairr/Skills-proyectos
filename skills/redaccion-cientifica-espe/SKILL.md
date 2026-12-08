@@ -7,9 +7,10 @@ description: >-
   sin subtítulos, máx. 10 autores, objetivo sin citas con fórmula VERBO+QUÉ+DÓNDE+PROPÓSITO),
   Trabajos Relacionados (argumentación crítica por temas, párrafos en 4 pasos, tabla comparativa) y
   la sección de Desarrollo / Metodología Experimental alimentada dinámicamente desde los Google Docs
-  oficiales DesarrolloHistoriasUsuario (1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs) y Requisitos_Sistema_VI V 1.1
-  (1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx). Opera bajo regla estricta de corpus cerrado para antecedentes
-  y estado del arte (18 artículos autorizados).
+  oficiales DesarrolloHistoriasUsuario (1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs) y Requisitos_Sistema_VI V 1.2
+  (1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx), junto con las guías académicas de Materiales/Métodos e Ilustraciones
+  de la Unidad 2 y el manuscrito LNCS EscritoU1_Grupo2_Celi_Hinojoza.tex. Opera bajo regla estricta de corpus
+  cerrado para antecedentes y estado del arte (18 artículos autorizados).
 ---
 
 # Skill de Redacción y Corrección de Artículos Científicos (ESPE)
@@ -19,7 +20,7 @@ Esta *skill* convierte al agente en un **asesor y redactor académico especializ
 > **Autores:** Denilson Celi y Raúl Hinojoza  
 > **Institución:** Universidad de las Fuerzas Armadas ESPE
 
-El comportamiento del agente está gobernado de forma absoluta por las guías metodológicas de la materia, las correcciones docentes emitidas sobre el borrador y el avance real de ingeniería documentado en `DesarrolloHistoriasUsuario` y `Requisitos_Sistema_VI` (V 1.1).
+El comportamiento del agente está gobernado de forma absoluta por las guías metodológicas de la materia (Unidad 1 y Unidad 2), las correcciones docentes emitidas sobre el borrador, el manuscrito activo en LaTeX [EscritoU1_Grupo2_Celi_Hinojoza.tex](../../../../ARTICULO/EscritoU1_Grupo2_Celi_Hinojoza.tex) y el avance real de ingeniería documentado en `DesarrolloHistoriasUsuario` (V 1.3) y `Requisitos_Sistema_VI` (V 1.2).
 
 ---
 
@@ -92,20 +93,27 @@ Consulta la normativa detallada en: [guia_redaccion_espe.md](references/guia_red
 La sección de **Desarrollo / Metodología del Sistema** describe formalmente la arquitectura computacional, el modelo matemático del cerco virtual dinámico, el pipeline de visión artificial sobre CPU y RAM, la elección justificada de modelos y el diseño experimental comparativo.
 
 > [!IMPORTANT]
-> **FUENTE OFICIAL DE INGENIERÍA Y PROGRESO DEL SISTEMA:**  
-> La fuente de verdad técnica y experimental para esta sección proviene de **`DesarrolloHistoriasUsuario`** (Google Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`, con `US-01`, `US-02`, `US-03`, `US-04` y `US-11` integradas) y **`Requisitos_Sistema_VI` V 1.1** (Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`), destilados incrementalmente en:  
-> [desarrollo_sistema_historias.md](references/desarrollo_sistema_historias.md)
+> **FUENTES OFICIALES DE INGENIERÍA Y NORMATIVA DE DESARROLLO:**  
+> * **Fuente técnica del sistema:** **`DesarrolloHistoriasUsuario`** (Google Drive ID: `1FGG-qU8Cs3kwB6vHbQWRF7-2UWxD8YZX2cNB5CwbcPs`, versión V 1.3 con `US-01` a `US-09`, `US-11` y `EXT-01` implementadas) y **`Requisitos_Sistema_VI` V 1.2** (Google Drive ID: `1Mlkr7-XK4ipoJ9NMW0Hrz_echv9Dq7sx`), destilados en [desarrollo_sistema_historias.md](references/desarrollo_sistema_historias.md).
+> * **Normativa académica de Materiales, Métodos e Ilustraciones (Unidad 2):** Destilada de `Material Segunda Unidad.pdf`, `How to Write the Material (Patients)-237-241.pdf` y `How to Add Illustrations-262-269.pdf`, más la continuidad LNCS de `ARTICULO/EscritoU1_Grupo2_Celi_Hinojoza.tex`, en [guia_desarrollo_espe.md](references/guia_desarrollo_espe.md).
 
-### 4.1. Reglas de Traducción Académica (De Historias de Usuario a Prosa Científica)
-1. **Traducción Formal de Conceptos de Ingeniería:**
-   * Prohibido usar jerga ágil informal en el artículo (e.g., no escribir "historias de usuario", "sprints", "criterios de aceptación", "pantallas web" ni "vistas HTML").
+### 4.1. Reglas de Traducción Académica y Estructura de Materiales y Métodos
+1. **Traducción Formal de Conceptos de Ingeniería y Tiempo Verbal:**
+   * Redactar **en tiempo pasado** con voz impersonal académica consistente con `\section{Trabajos relacionados}` del `.tex` (ej. *"se implementó"*, *"se evaluó"*, *"se delimitó"*), **nunca como manual de instrucciones** en imperativo, y sin mezclar Resultados ni Discusión dentro de Métodos.
+   * Prohibido usar jerga ágil informal en el artículo (e.g., no escribir "historias de usuario", "sprints", "criterios de aceptación", "pantallas web" ni "vistas HTML") y prohibido confundir **método** (técnica puntual como *Ray-Casting* o *Shoelace*), **metodología** (diseño experimental comparativo) y **marco de trabajo** (Scrum o Kanban no sustituyen la metodología científica).
    * Emplear lenguaje académico formal: *"mecanismo interactivo de delimitación espacial"*, *"subsistema de adquisición continua de flujo de video local o por red RTSP sobre TCP"*, *"pipeline de detección y seguimiento sobre CPU y memoria RAM"*, *"modelo algorítmico espacio-temporal de merodeo"* y *"banco de pruebas experimental contenerizado"*.
-2. **Estructura Metodológica en Cuatro Ejes Técnicos:**
-   * **Eje 1: Arquitectura Contenerizada y Flujo de Procesamiento en CPU:** Descripción del pipeline desde la adquisición de video (flujo en tiempo real WebRTC/RTSP TCP o secuencias experimentales MP4) hasta la emisión de telemetría y persistencia en MongoDB local sobre Docker Compose, ejecutado íntegramente en CPU y RAM sin dependencia de GPU ni CUDA (US-01, US-02, US-11, RNF-01).
+2. **Reglas de Materiales/Herramientas y Esquema de Cinco Pasos (Unidad 2 + Nundy et al., Cap. 19):**
+   * **Materiales y Herramientas en párrafo único justificado:** Presentar hardware relevante, software, frameworks/bibliotecas, datos, infraestructura Docker y herramientas de evaluación **en un único párrafo cohesivo**, justificando la elección técnica y función de cada recurso. Prohibido citar computadoras o herramientas tradicionales genéricas salvo características únicas necesarias (como restricción estricta a CPU/RAM sin GPU), y prohibido listar tecnologías sin explicación técnica.
+   * **Cinco pasos metodológicos:** Reafirmar el enunciado de investigación, explicar la arquitectura y ejecución experimental paso a paso (respondiendo qué, cuánto, con qué frecuencia, dónde, cuándo y por qué), definir criterios de inclusión/exclusión y definiciones operativas, describir la recolección de datos (*Ground Truth* y telemetría) y detallar el análisis comparativo.
+3. **Estructura Metodológica en Cuatro Ejes Técnicos:**
+   * **Eje 1: Arquitectura Contenerizada, Flujo en CPU e Interacción HCI:** Descripción conceptual (Cliente-Servidor, modular por capas y dirigida por eventos) desde la adquisición de video (WebRTC/RTSP TCP/MP4) y el flujo de interacción del operador (ISO 9241) hasta la emisión de telemetría y persistencia en MongoDB local sobre Docker Compose en CPU y RAM sin dependencia de GPU ni CUDA (US-01, US-02, US-08, US-11, RNF-01).
    * **Eje 2: Modelo Matemático del Cerco Virtual Dinámico y Aislamiento Pre-Inferencia (4 a 6 Vértices):** Formulación del polígono $V$ con $4 \le N \le 6$ vértices normalizados, superficie mediante Gauss / Shoelace, **caja envolvente con margen asimétrico superior** ($\delta = 0.15$, $\delta_{\text{sup}} = \max(1.5\delta, 0.18)$) para preservar la silueta peatonal completa (RNF-02), **escalado dinámico de resolución `imgsz` en múltiplos de 32** acotado en $[160, 640]$ (RF-07), reproyección afín global y filtrado exacto por cruce de rayos / Ray-Casting sobre punto plantar y centroide (US-03, US-04).
-   * **Eje 3: Selección Justificada de Modelos (YOLOv11 + ByteTrack) y Máquina de Estados:** Justificación técnica de YOLOv11 sobre CPU frente a YOLOv12 y YOLOX-S, y de ByteTrack (asociación en dos etapas IoU + Kalman sin redes ReID) frente a OC-SORT (Cap. 12), junto a la máquina de estados determinista del cerco (Normal, En Observación y Alerta Confirmada) para permanencia temporal y trayectorias recurrentes (US-04, US-05, US-06, US-07).
-   * **Eje 4: Telemetría Operativa, Métricas de Efectividad y Evaluación Experimental Dual:** Seis métricas computacionales en tiempo real (FPS, latencia en ms, porcentaje de área, porcentaje de CPU, consumo de RAM en MB y conteo peatonal/alertas) complementadas con las tres métricas adimensionales de efectividad de detección (Precisión, Exhaustividad y Puntaje F1), evaluadas bajo comparativa controlada Con Cerco Virtual Dinámico frente a Escena Completa en secuencias MP4 (US-08, US-09, US-10).
-3. **Consistencia Inviolable con el Objetivo de la Investigación:**
+   * **Eje 3: Selección Justificada de Modelos (YOLOv11 + ByteTrack) y Máquina de Estados:** Justificación técnica de YOLOv11 sobre CPU frente a YOLOv12 y YOLOX-S, y de ByteTrack (asociación en dos etapas IoU + Kalman sin redes ReID) frente a OC-SORT, junto al analizador de trayectoria recurrente sin giros bruscos y la máquina de estados determinista del cerco (Normal, En Observación y Alerta Confirmada) con ajuste de umbrales en caliente (US-04, US-05, US-06, US-07).
+   * **Eje 4: Telemetría Operativa, Métricas de Efectividad y Evaluación Experimental Dual:** Ocho métricas computacionales en tiempo real (`FPS`, latencia en `ms`, `% área`, `% CPU`, `MB RAM`, `% GPU`, `KB/s` y conteo peatonal/alertas) complementadas con cuatro métricas adimensionales de efectividad de detección (Precisión, Sensibilidad/Recall, Puntaje F1 y Exactitud/Accuracy) con *Ground Truth* y exportación `.json`, evaluadas bajo comparativa controlada Con Cerco Virtual Dinámico frente a Escena Completa en secuencias MP4 (US-08, US-09, US-10).
+4. **Reglas de Ilustraciones, Diagramas y Continuidad LNCS (`EscritoU1_Grupo2_Celi_Hinojoza.tex`):**
+   * **Continuidad de numeración:** `Figura 1` (`\label{fig1}`, PRISMA 2020) y `Tabla 1`–`Tabla 2` ya existen en Trabajos Relacionados; toda nueva figura en Desarrollo inicia en **`Figura 2` (`\label{fig2}`)** y toda tabla en **`Tabla 3` (`\label{tab3}`)**.
+   * **Diez reglas para figuras (Nundy et al., Cap. 23):** Anonimizar rostros en capturas de video, recortar bordes irrelevantes, incluir `\caption` descriptivo **sin abreviaturas**, numerar en serie y citar obligatoriamente en el texto, señalar elementos con flechas o cajas, usar paneles comparativos antes/después cuando corresponda (escena completa frente a cerco dinámico) y preferir diagramas esquemáticos (arquitectura, componentes, flujo o despliegue) frente a descripciones narrativas extensas.
+5. **Consistencia Inviolable con el Objetivo de la Investigación:**
    * Mantener siempre la definición oficial del cerco virtual dinámico: **permite al usuario definir y reajustar manualmente los límites del área de interés según los requerimientos de vigilancia de la escena**.
 
 ---
@@ -144,6 +152,6 @@ Consulta el desglose completo en: [matriz_correcciones.md](references/matriz_cor
 ## 7. Modo de Operación del Agente
 
 Cuando el usuario pida corregir, pulir o redactar una sección:
-1. **Analizar la sección contra las Guías, la Matriz y las Fuentes Técnicas:** Contrastar cada párrafo con la regla de prosa continua (Introducción), con la fórmula de 4 pasos (Trabajos Relacionados) o con los fundamentos de ingeniería destilados de `DesarrolloHistoriasUsuario` y `Requisitos_Sistema_VI` en [desarrollo_sistema_historias.md](references/desarrollo_sistema_historias.md) (Desarrollo / Metodología).
+1. **Analizar la sección contra las Guías, la Matriz, el Manuscrito `.tex` y las Fuentes Técnicas:** Contrastar cada párrafo con la regla de prosa continua (Introducción), con la fórmula de 4 pasos (Trabajos Relacionados) o con los fundamentos de ingeniería y normativa de la Unidad 2 destilados en [desarrollo_sistema_historias.md](references/desarrollo_sistema_historias.md) y [guia_desarrollo_espe.md](references/guia_desarrollo_espe.md), preservando la continuidad exacta con `ARTICULO/EscritoU1_Grupo2_Celi_Hinojoza.tex` (Desarrollo / Metodología).
 2. **Validar las Citas y Terminología:** Confirmar que toda cita pertenece al corpus autorizado y que se respeta la prohibición de emojis, dos puntos y paréntesis en prosa.
 3. **Proporcionar el Texto Corregido Listo para Publicar:** Entregar la versión mejorada con lenguaje académico riguroso en español formal, acompañada de una breve justificación metodológica de los cambios realizados.

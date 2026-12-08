@@ -95,3 +95,8 @@ Cada párrafo de la sección de Trabajos Relacionados debe seguir el ciclo:
 3. **No afirmar un vacío de conocimiento sin evidencia:** Todo vacío debe desprenderse lógicamente de las limitaciones reportadas en la literatura previa analizada.
 4. **No usar la palabra "análisis" para referirse a la introducción:** En la introducción no se hace análisis de datos propios; se contextualiza y se justifica el estudio.
 5. **No confundir actualidad con calidad:** Un paper del 2026 no es superior a uno de 2021 solo por su año; debe evaluarse su rigor experimental y transparencia en las métricas.
+
+---
+
+## 5. Normas Específicas para la Sección 3 (Desarrollo / Materiales y Métodos)
+Para la redacción de la Sección 3 sobre el manuscrito activo en LaTeX (`ARTICULO/EscritoU1_Grupo2_Celi_Hinojoza.tex`), consultar la guía dedicada [guia_desarrollo_espe.md](guia_desarrollo_espe.md) y la bitácora técnica destilada [desarrollo_sistema_historias.md](desarrollo_sistema_historias.md), donde se consolidan las reglas de la Unidad 2, el esquema de cinco pasos de Materiales y Métodos y las diez reglas para figuras e ilustraciones.

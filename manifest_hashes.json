@@ -22,118 +22,118 @@
     ]
   },
   "research_corpus_files": {
-    "ARTICULOS-INVESTIGACION-PREVIA/A_Comprehensive_Survey_of_Machine_Learning_Methods_for_Surveillance_Videos_Anomaly_Detection.pdf": {
+    "INVESTIGACION_PREVIA/A_Comprehensive_Survey_of_Machine_Learning_Methods_for_Surveillance_Videos_Anomaly_Detection.pdf": {
       "sha256": "f5d49888328cd5e309701132493d2930f7b9239a649e52c3d28d63198e82b3d4",
       "size_bytes": 2553317
     },
-    "ARTICULOS-INVESTIGACION-PREVIA/applsci-11-03523-v2.pdf": {
+    "INVESTIGACION_PREVIA/applsci-11-03523-v2.pdf": {
       "sha256": "d8b911c1cf098015e72067f484429fb872022e2b23bd8ff36e326e2be27aec28",
       "size_bytes": 3800095
     },
-    "ARTICULOS-INVESTIGACION-PREVIA/Context-Aware_Anomaly_Detection_of_Pedestrian_Traj.pdf": {
+    "INVESTIGACION_PREVIA/Context-Aware_Anomaly_Detection_of_Pedestrian_Traj.pdf": {
       "sha256": "0adac57f28ce506994733249ef273cdcefd6cbb0ebc55bc685e4981c5a3decea",
       "size_bytes": 2539533
     },
-    "ARTICULOS-INVESTIGACION-PREVIA/electronics-15-00532-v2.pdf": {
+    "INVESTIGACION_PREVIA/electronics-15-00532-v2.pdf": {
       "sha256": "bf68e9f77d9d21db25510b22d74f44348368d21dc2c4cbfb33089f7d8588e219",
       "size_bytes": 3176428
     },
-    "ARTICULOS-INVESTIGACION-PREVIA/ICTACS.pdf": {
+    "INVESTIGACION_PREVIA/ICTACS.pdf": {
       "sha256": "46db68d99e535f4e18cedc43c711ef69bc6cdb841f93f30e63adc23fa67ef5a2",
       "size_bytes": 555441
     },
-    "ARTICULOS-INVESTIGACION-PREVIA/jsan-12-00009-v2.pdf": {
+    "INVESTIGACION_PREVIA/jsan-12-00009-v2.pdf": {
       "sha256": "04fabf1477ba70d9feb47525f79ef1d53454e88794be536f748ec989a1393727",
       "size_bytes": 10822232
     },
-    "ARTICULOS-INVESTIGACION-PREVIA/sensors-25-05908.pdf": {
+    "INVESTIGACION_PREVIA/sensors-25-05908.pdf": {
       "sha256": "a8318437b09336c5470f7063aaa9a067e5f6fa24214f00d05bee525423634641",
       "size_bytes": 15293652
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/1-s2.0-S0360132326004610-main.pdf": {
+    "TRABAJOS_RELACIONADOS/1-s2.0-S0360132326004610-main.pdf": {
       "sha256": "7c42e1be0b3b517b3ac6eb8cbbc51614e9fda5fb9b5dbe0abe2ecf64b765bf34",
       "size_bytes": 13892522
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/fedosov2021.pdf": {
+    "TRABAJOS_RELACIONADOS/fedosov2021.pdf": {
       "sha256": "a8d1020ed6777523a39d84f83063bd4d481214c9a444b610363043305b6a1146",
       "size_bytes": 389124
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/futureinternet-18-00435-v2.pdf": {
+    "TRABAJOS_RELACIONADOS/futureinternet-18-00435-v2.pdf": {
       "sha256": "b730daf3edbe8b13ad26d24be9d5d623bf6341b29ffe6f253a522f6f9b7a0e9e",
       "size_bytes": 18695662
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/Improving_the_Automatic_Counting_in_a_Region_of_In.pdf": {
+    "TRABAJOS_RELACIONADOS/Improving_the_Automatic_Counting_in_a_Region_of_In.pdf": {
       "sha256": "35d7f969a4c1b38f04416ea6ac32ffb7bfb73f103d636af3b2256fb12a170ac8",
       "size_bytes": 343095
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/jiang2022.pdf": {
+    "TRABAJOS_RELACIONADOS/jiang2022.pdf": {
       "sha256": "84dbf9161ed9091805bbd65ebbece902b9e526ef8b60e05f8e37f069cc6b9510",
       "size_bytes": 2623580
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/kanu_asiegbu2021.pdf": {
+    "TRABAJOS_RELACIONADOS/kanu_asiegbu2021.pdf": {
       "sha256": "86a3f8c0bafdc4341cdb6a58bcb98b2d1c94d1de65f0fcfea307ede9e5cdd90f",
       "size_bytes": 5549538
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/Loitering-Based-Human-Crime-Detection-in-Video-Surveillance-using-Beluga-Whal.pdf": {
+    "TRABAJOS_RELACIONADOS/Loitering-Based-Human-Crime-Detection-in-Video-Surveillance-using-Beluga-Whal.pdf": {
       "sha256": "1edeb9cfc7042ca2d4214a1fde9889d454bbe3f59e4d965f1eeeec359a084396",
       "size_bytes": 1880131
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/m2022.pdf": {
+    "TRABAJOS_RELACIONADOS/m2022.pdf": {
       "sha256": "6c9746eb5ad87b105896983bdc2622648b28c98f3bebfcdae0a44ffa1c19eeb4",
       "size_bytes": 733204
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/nunez2024.pdf": {
+    "TRABAJOS_RELACIONADOS/nunez2024.pdf": {
       "sha256": "8eb1579672c467c6ea6f5c5d225a360ce61ca2a4e21b5dcb138451820867a163",
       "size_bytes": 635541
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/pitafi2023.pdf": {
+    "TRABAJOS_RELACIONADOS/pitafi2023.pdf": {
       "sha256": "9853efd6fcb1e846dc67b754fd2dda163ca9bb6c52bc22317bd0bc23164a085e",
       "size_bytes": 1272936
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/Real-time-automated-deep-learning-based-railroad-trespassing-violation-de.pdf": {
+    "TRABAJOS_RELACIONADOS/Real-time-automated-deep-learning-based-railroad-trespassing-violation-de.pdf": {
       "sha256": "d5449ec7cd235f337a382a2f91bfa9d979ab57f1d2dfdf3eff636384c6f087ea",
       "size_bytes": 2087353
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/Research-and-Application-of-Loitering-Detection-Based-on-Deep-Learning.pdf": {
+    "TRABAJOS_RELACIONADOS/Research-and-Application-of-Loitering-Detection-Based-on-Deep-Learning.pdf": {
       "sha256": "5124e43d41c1b4e75cca1441070ec8c86c905827defa6fbfdd53ddaea47d350c",
       "size_bytes": 1275431
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/SmartSurveil-AI-based-Intrusion-and-Suspicious-Behavior-Detection-in-CCTV.pdf": {
+    "TRABAJOS_RELACIONADOS/SmartSurveil-AI-based-Intrusion-and-Suspicious-Behavior-Detection-in-CCTV.pdf": {
       "sha256": "d8149d3220384829280726d2bd0dd0d0392698470e883e0e15adeca1032e3ae2",
       "size_bytes": 397859
     },
-    "ARTICULOS-TRABAJOS-RELACIONADOS/Spatiotemporal-heterogeneous-information-fusion-model-for-loitering-anomaly-detection.pdf": {
+    "TRABAJOS_RELACIONADOS/Spatiotemporal-heterogeneous-information-fusion-model-for-loitering-anomaly-detection.pdf": {
       "sha256": "ed630ca12934d75430db37ad65b30f276c0ad2ef207f47bcdd17d5f67cbed744",
       "size_bytes": 1246527
+    },
+    "GUIAS/How to Add Illustrations-262-269.pdf": {
+      "sha256": "0072e54a1d9ab1c54cb66d10a962a80a2d0c2679d47160d8abf7b2dea1cbefb4",
+      "size_bytes": 737298
+    },
+    "GUIAS/How to Write the Material (Patients)-237-241.pdf": {
+      "sha256": "eeee53fad21518a38d5ef08a1156c807ee3d47685b0165160e3c5f25e96fad76",
+      "size_bytes": 260575
     },
     "GUIAS/Lectura_y_Redaccion_Textos_Academicos_ESPE.pdf": {
       "sha256": "3f4b16474cccc6b52bcd5ff6856ef5cfb6803b9aa86ff8caec76ed9185054031",
       "size_bytes": 1082130
     },
+    "GUIAS/Material Segunda Unidad.pdf": {
+      "sha256": "6ee847a64ea089b0860c794af8171caa9c4f3e4d00c69a0f35910df9ac1eaa82",
+      "size_bytes": 4247107
+    },
     "GUIAS/Repaso_General_Primer_Parcial_Guia_Propia.pdf": {
       "sha256": "a11431b12252c86c5beedfc09016329a4a8841976b39aad2e7032648c2e2e3af",
       "size_bytes": 258361
     },
-    "PRISMA/T4_Grupo2_Celi_Hinojoza (1).pdf": {
+    "PRISMA/T4_Grupo2_Celi_Hinojoza.pdf": {
       "sha256": "efe7492494dfd07009bbd7d9ea2ac69f9883af37048c4abb32aeefec77a9676e",
       "size_bytes": 104688
     },
     "PRISMA/T4_Grupo2_Celi_Hinojoza.xlsx": {
       "sha256": "1069781c519257dea3ec113a3f3285050c7a0475314a63402e1157db32ac6955",
       "size_bytes": 2142782
-    },
-    "INTRODUCCION/Correcciones.pdf": {
-      "sha256": "ebda6b83b74dab821ec88798ac87729da302baf175ff7bdf512606c1231d875f",
-      "size_bytes": 321341
-    },
-    "INTRODUCCION/Escrito.pdf": {
-      "sha256": "76b44616027c50a9600baa2d1cb5bc629d2463f2aa5ed7244111733a5c0ea8a4",
-      "size_bytes": 126538
-    },
-    "INTRODUCCION/EscritoU1_Grupo2_Celi_Hinojoza.docx": {
-      "sha256": "e49d7e4c3a93bc5d5b822e336e035b5512de0838a0ffe0259994397b28ba5d32",
-      "size_bytes": 43921
     }
   },
-  "last_updated_utc": "2026-12-03T01:01:00+00:00"
+  "last_updated_utc": "2026-12-08T03:27:52.354525+00:00"
 }

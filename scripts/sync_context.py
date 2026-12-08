@@ -19,6 +19,8 @@ HUB_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = HUB_ROOT / "manifest_hashes.json"
 
 RESEARCH_DIRS = [
+    "INVESTIGACION_PREVIA",
+    "TRABAJOS_RELACIONADOS",
     "ARTICULOS-INVESTIGACION-PREVIA",
     "ARTICULOS-TRABAJOS-RELACIONADOS",
     "GUIAS",
@@ -152,7 +154,7 @@ def sync_gdocs_sources(manifest: dict) -> tuple[bool, str]:
     ]:
         cmd = f"gdocs readonly read {doc_id} --comments=false"
         try:
-            res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", timeout=25)
+            res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=25)
             if res.returncode == 0 and res.stdout.strip():
                 raw_text = res.stdout
                 lines = raw_text.splitlines()
@@ -208,7 +210,10 @@ def main() -> int:
         manifest = load_manifest()
         new_files, mod_files = detect_changes(workspace_root, manifest)
 
-        is_research_ws = (workspace_root / "ARTICULOS-TRABAJOS-RELACIONADOS").exists()
+        is_research_ws = (
+            (workspace_root / "TRABAJOS_RELACIONADOS").exists()
+            or (workspace_root / "ARTICULOS-TRABAJOS-RELACIONADOS").exists()
+        )
         if is_research_ws:
             req_meta = manifest.get("gdocs_requirements", {})
             dev_meta = manifest.get("gdocs_development_stories", {})
